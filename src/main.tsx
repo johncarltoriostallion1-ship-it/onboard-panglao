@@ -1,9 +1,9 @@
-import { StrictMode } from "react";
+import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, HashRouter, Route, Routes } from "react-router-dom";
 import "./styles.css";
 import Layout from "./components/Layout";
-import Admin from "./pages/Admin";
+const Admin = lazy(() => import("./pages/Admin"));
 import { SiteProvider } from "./site";
 import { About, Contact, Gallery, Home, Packages, Reviews, Rooms, Tours, Videos } from "./pages/Pages";
 
@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")!).render(
     <SiteProvider>
     <Router>
       <Routes>
-        <Route path="admin/*" element={<Admin />} />
+        <Route path="admin/*" element={<Suspense fallback={<div className="adm-center">Loading…</div>}><Admin /></Suspense>} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="rooms" element={<Rooms />} />

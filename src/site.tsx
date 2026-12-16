@@ -1,13 +1,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "./lib/supabase";
 import {
-  CONTACT, EXTRA_RATES, GALLERY, HERO_IMG, MEDIA, PACKAGES, REELS, REVIEWS, ROOMS,
+  CONTACT, EXTRA_RATES, GALLERY, HERO_IMG, media, PACKAGES, REELS, REVIEWS, ROOMS,
   type Package, type Reel, type Room,
 } from "./data";
-import entrance from "./assets/entrance.jpg";
-import story from "./assets/story-group.jpg";
-import dining from "./assets/dining.jpg";
-import hills from "./assets/tour-chocolate-hills.jpg";
+import entrance from "./assets/entrance.webp";
+import story from "./assets/story-group.webp";
+import dining from "./assets/dining.webp";
+import hills from "./assets/tour-chocolate-hills.webp";
 
 /* Every replaceable photo on the site, by slot. Labels are shown in the admin panel. */
 export const PHOTO_SLOTS: { key: string; label: string; group: string }[] = [
@@ -40,20 +40,20 @@ export const PHOTO_SLOTS: { key: string; label: string; group: string }[] = [
   { key: "aboutWhy", label: "About page — 'unique setting' photo", group: "Tours & About pages" },
 ];
 
-const group = MEDIA + "seed-moment-group-entrance.png";
-const beach = MEDIA + "seed-moment-beach-wide.png";
+const group = media("seed-moment-group-entrance.png");
+const beach = media("seed-moment-beach-wide.png");
 export const DEFAULT_PHOTOS: Record<string, string> = {
   hero: HERO_IMG,
   aboutBig: entrance,
-  aboutSmall: MEDIA + "seed-moment-water.png",
+  aboutSmall: media("seed-moment-water.png"),
   expFrontBeach: beach,
-  expBar: MEDIA + "inbound6016916542431784289-523894cb-100b-43ae-b939-6200af658b48.jpg",
+  expBar: media("inbound6016916542431784289-523894cb-100b-43ae-b939-6200af658b48.jpg"),
   expRooms: ROOMS[3].photos[0],
-  expTours: MEDIA + "inbound7780969461312012063-b16cf9ec-bdd3-4902-a90b-b36900205a13.jpg",
-  islandHopping: MEDIA + "seed-moment-turtle.png",
+  expTours: media("inbound7780969461312012063-b16cf9ec-bdd3-4902-a90b-b36900205a13.jpg"),
+  islandHopping: media("seed-moment-turtle.png"),
   countryChocolate: hills,
   countryTarsier: PACKAGES[2].photo,
-  countryLoboc: MEDIA + "inbound6016916542431784289-523894cb-100b-43ae-b939-6200af658b48.jpg",
+  countryLoboc: media("inbound6016916542431784289-523894cb-100b-43ae-b939-6200af658b48.jpg"),
   countryIsland: PACKAGES[1].photo,
   story: group,
   contactBg: beach,
@@ -61,7 +61,7 @@ export const DEFAULT_PHOTOS: Record<string, string> = {
   headPackages: PACKAGES[0].photo,
   headTours: PACKAGES[2].photo,
   headGallery: beach,
-  headVideos: MEDIA + "seed-moment-water.png",
+  headVideos: media("seed-moment-water.png"),
   headAbout: entrance,
   headReviews: group,
   headContact: beach,

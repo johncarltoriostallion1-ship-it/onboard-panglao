@@ -7,7 +7,7 @@ export function Carousel({ photos, alt }: { photos: string[]; alt: string }) {
   const go = (d: number) => setI((i + d + photos.length) % photos.length);
   return (
     <div className="carousel">
-      <img src={photos[i]} alt={`${alt} photo ${i + 1}`} loading="lazy" />
+      <img src={photos[i]} alt={`${alt} photo ${i + 1}`} loading="lazy" decoding="async" />
       {photos.length > 1 && (
         <>
           <button className="cbtn prev" onClick={(e) => { e.preventDefault(); go(-1); }} aria-label="Previous photo"><ChevronLeft size={17} /></button>
@@ -63,7 +63,7 @@ export function ReviewCard({ r }: { r: { name: string; from: string; text: strin
       <blockquote>“{r.text}”</blockquote>
       {r.photo && (
         <button className="photo-btn" onClick={() => setOpen(true)} aria-label="Tingnan ang larawan">
-          <img src={r.photo} alt="" loading="lazy" /> Tingnan ang larawan
+          <img src={r.photo} alt="" loading="lazy" decoding="async" /> Tingnan ang larawan
         </button>
       )}
       <figcaption className="who">

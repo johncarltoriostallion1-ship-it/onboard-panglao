@@ -192,7 +192,7 @@ export function PageHead({ crumb, title, accent, lead, img }: { crumb: string; t
   const { PHOTOS } = useSite();
   return (
     <section className="page-head">
-      <img className="bg" src={img ?? PHOTOS.hero} alt="" />
+      <img className="bg" src={img ?? PHOTOS.hero} alt="" fetchPriority="high" decoding="async" />
       <div className="wrap">
         <div className="crumbs"><Link to="/">Home</Link> / {crumb}</div>
         <h1 className="h-xl">{title}{accent && <> <em>{accent}</em></>}</h1>
@@ -208,7 +208,7 @@ export function CtaBand({ img }: { img?: string }) {
     <section className="section tight" id="contact">
       <div className="wrap">
         <div className="bigcta">
-          <img src={img ?? PHOTOS.contactBg} alt="" />
+          <img src={img ?? PHOTOS.contactBg} alt="" loading="lazy" decoding="async" />
           <div>
             <div className="eyebrow" style={{ color: "var(--orange)" }}>Get in touch</div>
             <h2>Ready to book <em style={{ display: "block" }}>your getaway?</em></h2>

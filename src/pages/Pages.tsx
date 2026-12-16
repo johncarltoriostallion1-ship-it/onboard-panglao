@@ -55,7 +55,7 @@ export function Home() {
     <>
       {/* HERO */}
       <section className="hero" id="top">
-        <img className="bg ken-burns" src={P.hero} alt="GUGMA heart-shaped bamboo landmark framing Panglao's turquoise ocean" />
+        <img className="bg ken-burns" fetchPriority="high" decoding="async" src={P.hero} alt="GUGMA heart-shaped bamboo landmark framing Panglao's turquoise ocean" />
         <div className="wrap">
           <div className="grid-h">
             <div>
@@ -108,7 +108,7 @@ export function Home() {
         <div className="right four">
           {exp.map((w) => (
             <div className="wcard" key={w.t}>
-              <div className="ph"><img src={w.img} alt={w.t} loading="lazy" /><h3>{w.t}</h3></div>
+              <div className="ph"><img src={w.img} alt={w.t} loading="lazy" decoding="async" /><h3>{w.t}</h3></div>
             </div>
           ))}
         </div>
@@ -172,7 +172,7 @@ export function Home() {
           <div className="tiles">
             {pk.map((p) => (
               <a key={p.t} href={CONTACT.messenger} target="_blank" rel="noreferrer" className="tile">
-                <img src={p.img} alt={p.t} loading="lazy" />
+                <img src={p.img} alt={p.t} loading="lazy" decoding="async" />
                 <div className="cap"><h3>{p.t}</h3><small>{p.s}</small><div style={{ marginTop: 10 }}><span className="pill-go">View details <ArrowRight size={13} /></span></div></div>
               </a>
             ))}
@@ -194,7 +194,7 @@ export function Home() {
           <div className="bento">
             {bento.map((b) => (
               <div key={b.t} className={`tile ${b.w ? "w2" : ""}`}>
-                <img src={b.img} alt={b.t} loading="lazy" />
+                <img src={b.img} alt={b.t} loading="lazy" decoding="async" />
                 <div className="cap"><span className="k">{b.k}</span><h3>{b.t}</h3></div>
               </div>
             ))}
@@ -217,9 +217,9 @@ export function Home() {
             <Link className="link" to="/gallery">See full gallery <ArrowRight size={15} /></Link>
           </div>
           <div className="mosaic">
-            {GALLERY[0] && <img src={GALLERY[0].src} alt={GALLERY[0].alt} loading="lazy" />}
+            {GALLERY[0] && <img src={GALLERY[0].src} alt={GALLERY[0].alt} loading="lazy" decoding="async" />}
             <div className="quad">
-              {GALLERY.slice(1, 5).map((g) => <img key={g.src} src={g.src} alt={g.alt} loading="lazy" />)}
+              {GALLERY.slice(1, 5).map((g) => <img key={g.src} src={g.src} alt={g.alt} loading="lazy" decoding="async" />)}
             </div>
           </div>
         </div>
@@ -335,7 +335,7 @@ export function Packages() {
         <div className="wrap" style={{ display: "grid", gap: 32 }}>
           {PACKAGES.map((p, i) => (
             <article key={p.slug} className="pkg">
-              <div className="ph"><img src={p.photo} alt={p.name} loading="lazy" /></div>
+              <div className="ph"><img src={p.photo} alt={p.name} loading="lazy" decoding="async" /></div>
               <div className="bd">
                 <div className="eyebrow" style={{ margin: 0 }}>Package {i + 1}</div>
                 <h2 className="h-lg" style={{ fontSize: 32 }}>{p.name}</h2>
@@ -415,7 +415,7 @@ export function Gallery() {
         <div className="wrap masonry">
           {GALLERY.map((g, k) => (
             <button key={g.src} onClick={() => setI(k)} aria-label={`Open photo: ${g.alt}`}>
-              <img src={g.src} alt={g.alt} loading="lazy" />
+              <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
