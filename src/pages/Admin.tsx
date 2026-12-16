@@ -322,7 +322,8 @@ function PhotosEditor({ value, onChange }: { value: Record<string, string>; onCh
             {PHOTO_SLOTS.filter((s) => s.group === g).map((s) => (
               <MediaInput key={s.key} kind="image" label={s.label} value={value[s.key]} folder="photos"
                 onChange={(url) => onChange({ ...value, [s.key]: url })}
-                onReset={value[s.key] !== DEFAULTS.PHOTOS[s.key] ? () => onChange({ ...value, [s.key]: DEFAULTS.PHOTOS[s.key] }) : undefined} />
+                onReset={value[s.key] !== DEFAULTS.PHOTOS[s.key] ? () => onChange({ ...value, [s.key]: DEFAULTS.PHOTOS[s.key] }) : undefined}
+                onDelete={value[s.key] ? () => { if (window.confirm(`Delete "${s.label}"? It will be hidden on the website after you press Save.`)) onChange({ ...value, [s.key]: "" }); } : undefined} />
             ))}
           </div>
         </section>
@@ -461,8 +462,8 @@ function GalleryEditor({ value, onChange }: { value: { src: string; alt: string 
   );
 }
 
-function MediaInput({ kind, label, value, onChange, folder, onReset, resetLabel = "Use original" }: {
-  kind: "image" | "video"; label: string; value?: string; onChange: (url: string) => void; folder: string; onReset?: () => void; resetLabel?: string;
+function MediaInput({ kind, label, value, onChange, folder, onReset, resetLabel = "Use original", onDelete }: {
+  kind: "image" | "video"; label: string; value?: string; onChange: (url: string) => void; folder: string; onReset?: () => void; resetLabel?: string; onDelete?: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -489,6 +490,7 @@ function MediaInput({ kind, label, value, onChange, folder, onReset, resetLabel 
           <input type="file" hidden accept={kind === "video" ? "video/mp4,video/webm,video/quicktime" : "image/*"} onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
         </label>
         {onReset && <button className="adm-btn small ghost" onClick={onReset}>{resetLabel}</button>}
+        {onDelete && <button className="adm-btn small ghost danger-text" onClick={onDelete} title="Delete"><Trash2 size={13} /> Delete</button>}
       </div>
       {err && <div className="adm-err">{err}</div>}
     </div>

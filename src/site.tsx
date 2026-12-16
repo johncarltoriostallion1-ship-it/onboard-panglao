@@ -101,10 +101,10 @@ export const KEYS: Record<keyof SiteData, string> = {
   CONTACT: "contact", EXTRA_RATES: "extra_rates", PHOTOS: "photos", HERO: "hero",
 };
 
-/** Keep only real uploaded/hosted photos. Built-in photos are bundled with the site and must never be stored
+/** Keep only real uploaded/hosted photos ("" = photo deleted by admin). Built-in photos are bundled with the site and must never be stored
     as addresses (their address differs between preview and the live server). */
 export function onlyUploaded(p: Record<string, string>): Record<string, string> {
-  return Object.fromEntries(Object.entries(p || {}).filter(([k, v]) => v && /^https?:\/\//.test(v) && v !== DEFAULT_PHOTOS[k]));
+  return Object.fromEntries(Object.entries(p || {}).filter(([k, v]) => v === "" || (v && /^https?:\/\//.test(v) && v !== DEFAULT_PHOTOS[k])));
 }
 
 /** Merge rows from the database over the defaults. Anything missing keeps its default. */
