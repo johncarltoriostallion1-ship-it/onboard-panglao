@@ -96,6 +96,21 @@ export function Home() {
         </div>
       </section>
 
+      {/* REELS */}
+      <section className="section" id="videos">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <div className="eyebrow">Resort reels</div>
+              <h2 className="h-lg">From <em>our shores.</em></h2>
+            </div>
+            <Link className="link" to="/videos">All videos <ArrowRight size={15} /></Link>
+          </div>
+          <ReelGrid reels={REELS} />
+        </div>
+      </section>
+
+
       {/* EXPERIENCE BAND */}
       <section className="why" id="resort-life">
         <div className="wrap why-in">
@@ -222,20 +237,6 @@ export function Home() {
               {GALLERY.slice(1, 5).map((g) => <img key={g.src} src={g.src} alt={g.alt} loading="lazy" decoding="async" />)}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* REELS */}
-      <section className="section" style={{ paddingTop: 0 }} id="videos">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <div className="eyebrow">Resort reels</div>
-              <h2 className="h-lg">From <em>our shores.</em></h2>
-            </div>
-            <Link className="link" to="/videos">All videos <ArrowRight size={15} /></Link>
-          </div>
-          <ReelGrid reels={REELS} />
         </div>
       </section>
 
