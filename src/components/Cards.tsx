@@ -80,24 +80,16 @@ export function ReviewCard({ r }: { r: { name: string; from: string; text: strin
   );
 }
 
-/* Reel grid — like Kuya Eldin's "From our trips". Videos autoplay muted on loop while on screen;
-   the round button pauses / plays each one. */
+/* Reel grid — tap to play WITH sound. Only one video plays at a time (starting one pauses the others),
+   so sounds never overlap. Scrolling a playing video out of view pauses it. */
 export function ReelGrid({ reels }: { reels: Reel[] }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
-  const paused = useRef<Set<number>>(new Set());
-  const [playing, setPlaying] = useState<Set<number>>(new Set());
-  const sync = () => setPlaying(new Set(refs.current.map((v, i) => (v && !v.paused ? i : -1)).filter((i) => i >= 0)));
+  const [playing, setPlaying] = useState<number | null>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        const v = e.target as HTMLVideoElement;
-        const i = refs.current.indexOf(v);
-        if (e.isIntersecting && !paused.current.has(i) && !reduce) v.play().catch(() => {});
-        else v.pause();
-      });
-    }, { threshold: 0.35 });
+      entries.forEach((e) => { if (!e.isIntersecting) (e.target as HTMLVideoElement).pause(); });
+    }, { threshold: 0.2 });
     refs.current.forEach((v) => v && io.observe(v));
     return () => io.disconnect();
   }, [reels]);
@@ -105,22 +97,27 @@ export function ReelGrid({ reels }: { reels: Reel[] }) {
   const toggle = (i: number) => {
     const v = refs.current[i];
     if (!v) return;
-    if (v.paused) { paused.current.delete(i); v.play().catch(() => {}); }
-    else { paused.current.add(i); v.pause(); }
+    if (v.paused) {
+      refs.current.forEach((o, k) => { if (o && k !== i) o.pause(); });
+      v.muted = false;
+      v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    } else {
+      v.pause();
+    }
   };
 
   return (
     <div className="reels">
       {reels.map((r, i) => (
-        <article className="vc" key={r.title}>
-          <div className={`vc-media ${playing.has(i) ? "playing" : ""}`} onClick={() => toggle(i)}>
+        <article className="vc" key={r.title + i}>
+          <div className={`vc-media ${playing === i ? "playing" : ""}`} onClick={() => toggle(i)}>
             <video
               ref={(el) => { refs.current[i] = el; }}
-              src={r.src ? r.src + "#t=0.1" : undefined} muted playsInline loop preload="metadata"
-              onPlay={sync} onPause={sync} aria-label={r.title}
+              src={r.src ? r.src + "#t=0.1" : undefined} playsInline loop preload="metadata"
+              onPlay={() => setPlaying(i)} onPause={() => setPlaying((p) => (p === i ? null : p))} aria-label={r.title}
             />
-            <button className="vc-play" aria-label={`${playing.has(i) ? "Pause" : "Play"} ${r.title}`} onClick={(e) => { e.stopPropagation(); toggle(i); }}>
-              {playing.has(i)
+            <button className="vc-play" aria-label={`${playing === i ? "Pause" : "Play"} ${r.title}`} onClick={(e) => { e.stopPropagation(); toggle(i); }}>
+              {playing === i
                 ? <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
                 : <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5Z" /></svg>}
             </button>
