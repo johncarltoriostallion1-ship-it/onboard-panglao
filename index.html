@@ -183,27 +183,32 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 .rev-head{display:flex;justify-content:space-between;align-items:end;gap:1.4rem;flex-wrap:wrap}
 .rev .stars{display:block;color:var(--sun);letter-spacing:.12em;font-size:1rem;margin-bottom:.5rem}
 .rev .rphoto{margin-top:1rem;width:120px;aspect-ratio:1;object-fit:cover}
-.leave{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.6rem,5vw,4.5rem);background:var(--paper);padding:clamp(1.4rem,3.5vw,3rem);border-top:4px solid var(--sun);scroll-margin-top:24px}
-.leave .script{font-size:clamp(1.4rem,2.4vw,2rem);color:var(--sea)}
-.leave h3{font-size:clamp(2rem,4vw,3.2rem);margin-top:.2rem}
-.leave-intro p{margin-top:1rem;color:var(--muted);max-width:38ch}
-.rform{display:grid;gap:1rem}
+.rev-more{margin-top:2rem;background:none;border:2px solid var(--ink);color:var(--ink);font:inherit;font-weight:700;font-stretch:80%;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;padding:.8rem 1.4rem;min-height:48px;cursor:pointer;transition:background .2s,color .2s}
+.rev-more:hover{background:var(--ink);color:#fff}
+.leave{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:center;background:var(--deep);color:#fff;padding:clamp(1.6rem,4vw,3.4rem);scroll-margin-top:24px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px)}
+.leave .script{font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--sun)}
+.leave h3{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-top:.15rem}
+.leave-intro p{margin-top:1rem;color:#cfe6e4;max-width:34ch}
+.rform{display:grid;gap:1.1rem}
 .rform .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.rform label{display:grid;gap:.35rem;font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
-.rform input,.rform textarea{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400;font-stretch:100%;color:var(--ink);background:#fff;border:1.5px solid var(--line);padding:.8rem .9rem;border-radius:0;width:100%;transition:border-color .2s}
-.rform input:focus,.rform textarea:focus{outline:0;border-color:var(--sea)}
-.rform textarea{resize:vertical;min-height:130px}
-.rform .file input{padding:.6rem;background:var(--foam);border-style:dashed}
-.stars-in{border:0;margin:0;padding:0}
-.stars-in legend{font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;padding:0;margin-bottom:.2rem}
-.stars-in button{background:none;border:0;padding:.1rem .15rem;font-size:2rem;line-height:1;color:#c9d9d7;cursor:pointer;transition:color .15s,transform .15s}
+.rform label,.stars-in>span{display:grid;gap:.4rem;font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.8rem;color:#e3f1f0}
+.rform input,.rform textarea{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400;font-stretch:100%;color:var(--ink);background:#fff;border:2px solid transparent;padding:.8rem .95rem;border-radius:0;width:100%;transition:border-color .2s}
+.rform input::placeholder,.rform textarea::placeholder{color:#8aa3a6}
+.rform input:focus,.rform textarea:focus{outline:0;border-color:var(--sun)}
+.rform textarea{resize:vertical;min-height:120px}
+.rform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.stars-in{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.stars-in>div{display:flex}
+.stars-in button{background:none;border:0;padding:.05rem .12rem;font-size:2rem;line-height:1;color:rgba(255,255,255,.25);cursor:pointer;transition:color .15s,transform .15s}
 .stars-in button.on{color:var(--sun)}
 .stars-in button:hover{transform:scale(1.12)}
-.rmsg{min-height:1.2em;color:#b4261b;font-size:.95rem}
-.rform .btn{justify-self:start}
+.rsend{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.rmsg{color:#ffd27a;font-size:.95rem;margin:0}
+.rmsg:empty{display:none}
+.rsend .btn{margin-left:auto}
 .rform .btn[disabled]{opacity:.6;cursor:wait}
-.rdone{align-self:center;background:var(--foam);border-left:4px solid var(--sea);padding:1.2rem 1.4rem;font-size:1.1rem}
-.rdone b{display:block;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:1.6rem}
+.rdone{background:rgba(255,255,255,.08);border-left:4px solid var(--sun);padding:1.3rem 1.5rem;font-size:1.1rem;color:#e3f1f0}
+.rdone b{display:block;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:1.8rem;color:var(--sun)}
 
 /* story */
 .story{padding:0;display:grid;grid-template-columns:1fr 1fr}
@@ -275,6 +280,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   .vline .th{height:84px}
   .rform .two{grid-template-columns:1fr}
   .rev-head .btn{width:100%}
+  .rsend .btn{width:100%}
   .ways a{grid-template-columns:1fr auto}
   .ways span{grid-column:1/-1;margin-bottom:-.7rem}
   .bar{display:grid}
@@ -558,24 +564,25 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
       <div class="leave-intro">
         <span class="script">stayed with us?</span>
         <h3>Share your story.</h3>
-        <p>Free, no login needed. Your review helps other travelers, and it appears here once the resort approves it.</p>
+        <p>Free, no login needed. Your review shows up here right away and helps other travelers.</p>
       </div>
       <form class="rform" id="rform" novalidate>
         <div class="two">
-          <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
-          <label>Where are you from?<input name="from" maxlength="80" placeholder="e.g. Cebu, Philippines"></label>
+          <label>Your name<input name="name" required maxlength="80" autocomplete="name" placeholder="Juan Dela Cruz"></label>
+          <label>Where are you from?<input name="from" maxlength="80" placeholder="Cebu, Philippines"></label>
         </div>
-        <fieldset class="stars-in"><legend>Your rating</legend>
-          <div role="radiogroup" aria-label="Rating">
-            <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
-          </div>
-        </fieldset>
-        <label>Your review<textarea name="review" rows="5" required maxlength="2000" placeholder="How was your stay?"></textarea></label>
-        <label class="file">Add a photo (optional)<input type="file" name="photo" accept="image/*"></label>
-        <p class="rmsg" id="rmsg" role="status" aria-live="polite"></p>
-        <button class="btn" type="submit">Post my review</button>
+        <div class="stars-in" role="radiogroup" aria-label="Your rating">
+          <span>Your rating</span>
+          <div><button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button></div>
+        </div>
+        <label>Your review<textarea name="review" rows="4" required maxlength="2000" placeholder="How was your stay?"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="rsend">
+          <p class="rmsg" id="rmsg" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Post my review</button>
+        </div>
       </form>
-      <div class="rdone" id="rdone" hidden><b>Salamat!</b> Your review was sent. It will appear here once approved.</div>
+      <div class="rdone" id="rdone" hidden><b>Salamat!</b> Your review is now posted above.</div>
     </div>
   </div>
 </section>
