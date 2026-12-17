@@ -35,13 +35,14 @@ function render(reels: Reel[]) {
   const section = document.getElementById("videos");
   if (section) section.hidden = list.length === 0;
   box.dataset.n = String(Math.min(list.length, 5));
+  box.style.setProperty("--cols", String(list.length >= 5 ? 4 : Math.max(1, list.length)));
   box.innerHTML = list.map((r, i) => `
     <article class="vc">
       <div class="vc-media" data-i="${i}">
         <video src="${esc(r.src)}#t=0.1" playsinline loop preload="metadata" aria-label="${esc(r.title)}"></video>
         <button class="vc-play" type="button" aria-label="Play ${esc(r.title)}">${PLAY}</button>
+        <div class="vc-meta">${r.kicker ? `<small>${esc(r.kicker)}</small>` : ""}${r.title ? `<b>${esc(r.title)}</b>` : ""}${r.place ? `<span>${esc(r.place)}</span>` : ""}</div>
       </div>
-      <div class="vc-meta">${r.kicker ? `<small>${esc(r.kicker)}</small>` : ""}${r.title ? `<b>${esc(r.title)}</b>` : ""}${r.place ? `<span>${esc(r.place)}</span>` : ""}</div>
     </article>`).join("");
 
   const vids = [...box.querySelectorAll("video")];
