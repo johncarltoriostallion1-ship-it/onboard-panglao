@@ -1,175 +1,122 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { supabase } from "./lib/supabase";
-import {
-  CONTACT, EXTRA_RATES, GALLERY, HERO_IMG, media, PACKAGES, REELS, REVIEWS, ROOMS,
-  type Package, type Reel, type Room,
-} from "./data";
-import entrance from "./assets/entrance.webp";
-import story from "./assets/story-group.webp";
-import dining from "./assets/dining.webp";
-import hills from "./assets/tour-chocolate-hills.webp";
+/* Content model for the website (index.html) and the admin panel.
+   Defaults below match what is written in index.html. The admin saves changes to the Supabase
+   "content" table under KEYS; src/content.ts applies them to the page. */
 
-/* Every replaceable photo on the site, by slot. Labels are shown in the admin panel. */
-export const PHOTO_SLOTS: { key: string; label: string; group: string }[] = [
-  { key: "hero", label: "Homepage hero (big top photo)", group: "Homepage" },
-  { key: "aboutBig", label: "About Us — big photo", group: "Homepage" },
-  { key: "aboutSmall", label: "About Us — small overlapping photo", group: "Homepage" },
-  { key: "expFrontBeach", label: "Experience — Front Beach", group: "Homepage" },
-  { key: "expBar", label: "Experience — Bar & Restaurant", group: "Homepage" },
-  { key: "expRooms", label: "Experience — Comfortable Rooms", group: "Homepage" },
-  { key: "expTours", label: "Experience — Bohol Tours", group: "Homepage" },
-  { key: "islandHopping", label: "On the Water — tall photo", group: "Homepage" },
-  { key: "countryChocolate", label: "Countryside — Chocolate Hills", group: "Homepage" },
-  { key: "countryTarsier", label: "Countryside — Tarsier Sanctuary", group: "Homepage" },
-  { key: "countryLoboc", label: "Countryside — Loboc River Cruise", group: "Homepage" },
-  { key: "countryIsland", label: "Countryside — Balicasag & Virgin Island", group: "Homepage" },
-  { key: "story", label: "Our Story photo", group: "Homepage" },
-  { key: "contactBg", label: "Get in Touch — background photo", group: "All pages" },
-  { key: "headRooms", label: "Rooms page header", group: "Page headers" },
-  { key: "headPackages", label: "Packages page header", group: "Page headers" },
-  { key: "headTours", label: "Tours page header", group: "Page headers" },
-  { key: "headGallery", label: "Gallery page header", group: "Page headers" },
-  { key: "headVideos", label: "Videos page header", group: "Page headers" },
-  { key: "headAbout", label: "About page header", group: "Page headers" },
-  { key: "headReviews", label: "Reviews page header", group: "Page headers" },
-  { key: "headContact", label: "Contact page header", group: "Page headers" },
-  { key: "toursHills", label: "Tours page — countryside photo", group: "Tours & About pages" },
-  { key: "toursIsland", label: "Tours page — island hopping photo", group: "Tours & About pages" },
-  { key: "aboutStoryBig", label: "About page — story big photo", group: "Tours & About pages" },
-  { key: "aboutStorySmall", label: "About page — story small photo", group: "Tours & About pages" },
-  { key: "aboutWhy", label: "About page — 'unique setting' photo", group: "Tours & About pages" },
-];
-
-const group = media("seed-moment-group-entrance.png");
-const beach = media("seed-moment-beach-wide.png");
-export const DEFAULT_PHOTOS: Record<string, string> = {
-  hero: HERO_IMG,
-  aboutBig: entrance,
-  aboutSmall: media("seed-moment-water.png"),
-  expFrontBeach: beach,
-  expBar: media("inbound6016916542431784289-523894cb-100b-43ae-b939-6200af658b48.jpg"),
-  expRooms: ROOMS[3].photos[0],
-  expTours: media("inbound7780969461312012063-b16cf9ec-bdd3-4902-a90b-b36900205a13.jpg"),
-  islandHopping: media("seed-moment-turtle.png"),
-  countryChocolate: hills,
-  countryTarsier: PACKAGES[2].photo,
-  countryLoboc: media("inbound6016916542431784289-523894cb-100b-43ae-b939-6200af658b48.jpg"),
-  countryIsland: PACKAGES[1].photo,
-  story: group,
-  contactBg: beach,
-  headRooms: ROOMS[4].photos[0],
-  headPackages: PACKAGES[0].photo,
-  headTours: PACKAGES[2].photo,
-  headGallery: beach,
-  headVideos: media("seed-moment-water.png"),
-  headAbout: entrance,
-  headReviews: group,
-  headContact: beach,
-  toursHills: hills,
-  toursIsland: PACKAGES[1].photo,
-  aboutStoryBig: group,
-  aboutStorySmall: story,
-  aboutWhy: dining,
-};
-
-export type Contact = typeof CONTACT;
-export type Review = { name: string; from: string; text: string; photo?: string };
-export type ExtraRate = { age: string; ac: number; fan: number };
-export type Hero = { title: string; accent: string; sub: string };
+export type Reel = { kicker?: string; title?: string; place?: string; src?: string };
+export type Review = { name: string; from?: string; text: string; rating?: number; photo?: string };
+export type Room = { name: string; specs: string; guests: string; breakfast: string; price: number; photos: string[] };
+export type Rate = { age: string; ac: number; fan: number };
+export type Package = { name: string; items: string[]; note?: string; photo: string };
+export type Photo = { src: string; alt: string };
+export type Hero = { pre: string; line1: string; line2: string; post: string; sub: string };
+export type Tours = { stops: string[]; waterTitle: string; waterText: string; tip: string };
+export type Contact = { messenger: string; whatsapp: string; phone: string; company: string; email: string; address: string; maps: string };
 
 export type SiteData = {
-  ROOMS: Room[];
-  PACKAGES: Package[];
-  GALLERY: { src: string; alt: string }[];
-  REELS: Reel[];
-  REVIEWS: Review[];
-  CONTACT: Contact;
-  EXTRA_RATES: ExtraRate[];
-  PHOTOS: Record<string, string>;
-  HERO: Hero;
+  REELS: Reel[]; REVIEWS: Review[]; PHOTOS: Record<string, string>; HERO: Hero;
+  ROOMS: Room[]; EXTRA_RATES: Rate[]; PACKAGES: Package[]; TOURS: Tours; GALLERY: Photo[]; CONTACT: Contact;
+};
+
+const I = (f: string) => "/img/" + f;
+
+/* Single photos on the page, by slot (data-photo="slot" in index.html). */
+export const PHOTO_SLOTS: { key: string; label: string; group: string }[] = [
+  { key: "hero", label: "Top photo (computer)", group: "Top of page" },
+  { key: "heroMobile", label: "Top photo (phone)", group: "Top of page" },
+  { key: "about1", label: "About — big photo", group: "About" },
+  { key: "about2", label: "About — small photo", group: "About" },
+  { key: "toursShot", label: "Tours — photo beside the stops", group: "Tours" },
+  { key: "water1", label: "Island hopping — tall photo", group: "Tours" },
+  { key: "water2", label: "Island hopping — small photo 1", group: "Tours" },
+  { key: "water3", label: "Island hopping — small photo 2", group: "Tours" },
+  { key: "story", label: "Our story photo", group: "Our story" },
+];
+export const DEFAULT_PHOTOS: Record<string, string> = {
+  hero: I("hero.webp"), heroMobile: I("hero-m.webp"), about1: I("p01.webp"), about2: I("p36.webp"),
+  toursShot: I("p28.webp"), water1: I("p31.webp"), water2: I("p32.webp"), water3: I("p38.webp"), story: I("p39.webp"),
 };
 
 export const DEFAULTS: SiteData = {
-  ROOMS, PACKAGES, GALLERY, REELS, REVIEWS, CONTACT, EXTRA_RATES,
-  PHOTOS: DEFAULT_PHOTOS,
-  HERO: { title: "Loved by Guests", accent: "Since Day One.", sub: "A unique environment of Onboard Panglao Beach Resort." },
+  REELS: [
+    { kicker: "Resort reel", title: "Front beach", place: "Onboard Panglao, Bohol", src: "/videos/front-beach.mp4" },
+    { kicker: "Resort reel", title: "Resort & reef", place: "Onboard Panglao, Bohol", src: "/videos/resort-life.mp4" },
+    { kicker: "Resort reel", title: "Bar & Restaurant", place: "Onboard Panglao, Bohol", src: "/videos/bar-restaurant.mp4" },
+    { kicker: "Tour reel", title: "Country Side Tour", place: "Chocolate Hills, Bohol", src: "/videos/countryside.mp4" },
+    { kicker: "Resort reel", title: "Food & dining", place: "Onboard Panglao, Bohol", src: "/videos/food.mp4" },
+  ],
+  REVIEWS: [
+    { name: "Desislava Stoycheva", from: "Germany", text: "The place is a real paradise. Staying 2 weeks wasn't enough for me. The blue water in front of the resort, the reef and the amazing and hospitable atmosphere are amazing. Best place to see thousand of starfishes. Relaxing, swimming, snorkeling or just enjoying the evening with friends. Best place in Bohol." },
+    { name: "Lanilyn Trinidad", from: "Manila, Philippines", text: "The place is so beautiful, best if you need to relax. So worth it. The beach is just a few steps from the rooms. The place is so clean, also the beach. Nice view for snorkeling. Staffs are accommodating. Best experience so far in Bohol." },
+  ],
+  PHOTOS: { ...DEFAULT_PHOTOS },
+  HERO: {
+    pre: "Your perfect", line1: "Beach", line2: "Escape", post: "awaits you!",
+    sub: "Affordable, hassle-free beachfront resort in Panglao, Bohol. Rooms, restaurant, island hopping and countryside tour packages.",
+  },
+  ROOMS: [
+    { name: "Barkadas Room", specs: "Capacity of 12 pax, split-type aircon", guests: "Minimum of 6 pax", breakfast: "No breakfast", price: 7200, photos: [I("p07.webp"), I("p08.webp")] },
+    { name: "King Room", specs: "Capacity of 3, aircon, hot & cold shower", guests: "3 pax", breakfast: "Free breakfast", price: 3745, photos: [I("p10.webp"), I("p11.webp")] },
+    { name: "Queen Room", specs: "Capacity of 3 pax, aircon, hot & cold shower", guests: "2 pax", breakfast: "Free breakfast", price: 2495, photos: [I("p12.webp")] },
+    { name: "Family Room 7", specs: "Capacity of 6 pax, aircon, hot & cold shower", guests: "6 pax", breakfast: "Free breakfast", price: 7200, photos: [I("p14.webp"), I("p15.webp"), I("p16.webp")] },
+    { name: "Kubo Fan Room", specs: "Capacity of 3 pax, electric fan", guests: "2 pax", breakfast: "No breakfast", price: 1485, photos: [I("p20.webp"), I("p17.webp"), I("p18.webp"), I("p19.webp")] },
+    { name: "Economy Attic Twin Room", specs: "Aircon, hot & cold shower", guests: "2 pax", breakfast: "No breakfast", price: 2145, photos: [I("p21.webp")] },
+    { name: "Quadruple Room", specs: "Capacity of 4 pax, mini ref, aircon, hot & cold shower", guests: "4 pax", breakfast: "Without breakfast", price: 3720, photos: [I("p22.webp"), I("p23.webp")] },
+    { name: "Family Room 8", specs: "Capacity of 5 pax", guests: "5 pax", breakfast: "Free breakfast", price: 5990, photos: [I("p13.webp")] },
+  ],
+  EXTRA_RATES: [
+    { age: "Ages 11 and up", ac: 650, fan: 450 },
+    { age: "Ages 4 to 10", ac: 500, fan: 350 },
+  ],
+  PACKAGES: [
+    { name: "Beach Front Accommodations", items: ["Group of 12 pax: only ₱3,658 per pax", "Group of 10 pax: only ₱3,820 per pax"], note: "", photo: I("p03.webp") },
+    { name: "Panglao Island Hopping", items: ["Dolphin Watching", "Balicasag Island", "Virgin Island"], note: "The perfect place to walk in the shallow waters and take photos.", photo: I("p04.webp") },
+    { name: "Country Side Tour", items: ["Chocolate Hills", "Philippine Tarsier Sanctuary", "Loboc River Cruise", "Bilar Man-Made Forest", "Baclayon Church", "Blood Compact Shrine", "Bohollywood"], note: "", photo: I("p05.webp") },
+    { name: "We love to serve you", items: ["Pick up back and forth (Panglao Airport / Tagbilaran Port)", "Free breakfast", "Free dinner", "Free karaoke"], note: "For further information please feel free to contact us.", photo: I("p06.webp") },
+  ],
+  TOURS: {
+    stops: ["Chocolate Hills", "Philippine Tarsier Sanctuary", "Loboc River Cruise", "Bilar Man-Made Forest", "Baclayon Church", "Blood Compact Shrine"],
+    waterTitle: "Private Panglao island hopping.",
+    waterText: "Dolphin Watching, Balicasag Island and Virgin Island: the perfect spot to walk in shallow waters and take stunning photos.",
+    tip: "Book a private boat or car if you need to be back by a specific time. Shared boats travel as one group, so everyone waits for the slowest passengers.",
+  },
+  GALLERY: [
+    ["p25", "The resort team posing under the gate"], ["p33", "Guests at dinner in the open-air restaurant at night"],
+    ["p46", "Guests having lunch beside the woven heart landmark"], ["p35", "A boodle feast laid out on a table overlooking the sea"],
+    ["p42", "A family under the Onboard Panglao gate"], ["p47", "The gate and bamboo house from the garden"],
+    ["p26", "A long table of guests sharing a meal in the restaurant"], ["p30", "Palm shadows on white sand at the water's edge"],
+    ["p48", "A big group around a buffet table on the lawn"], ["p41", "The gate and restaurant lit up at night"],
+    ["p50", "A group of guests in front of the gate"], ["p29", "Guests giving a thumbs up at the entrance"],
+    ["p40", "Two guests under the gate at dusk"], ["p37", "The resort dog sitting in front of the heart landmark"],
+    ["p43", "Guests around a boodle table under the gate"], ["p34", "The heart landmark seen through a bamboo window"],
+  ].map(([f, alt]) => ({ src: I(f + ".webp"), alt })),
+  CONTACT: {
+    messenger: "https://m.me/100028289168564", whatsapp: "https://wa.me/639922160080",
+    phone: "+63 992 216 0080", company: "+63 995 940 1799", email: "onboardpanglaobeachresort@gmail.com",
+    address: "Sitio Daorong, Danao, Panglao, Bohol",
+    maps: "https://www.google.com/maps/search/?api=1&query=Onboard+Panglao+Beach+Resort+Danao+Panglao+Bohol",
+  },
 };
 
-/* Database key for each section */
+/* Database keys (table "content"). */
 export const KEYS: Record<keyof SiteData, string> = {
-  ROOMS: "rooms", PACKAGES: "packages", GALLERY: "gallery", REELS: "reels", REVIEWS: "reviews",
-  CONTACT: "contact", EXTRA_RATES: "extra_rates", PHOTOS: "photos", HERO: "hero",
+  REELS: "reels", REVIEWS: "reviews", PHOTOS: "page_photos", HERO: "page_hero", ROOMS: "page_rooms",
+  EXTRA_RATES: "page_extra", PACKAGES: "page_packages", TOURS: "page_tours", GALLERY: "page_gallery", CONTACT: "page_contact",
 };
 
-/** Keep only real uploaded/hosted photos ("" = photo deleted by admin). Built-in photos are bundled with the site and must never be stored
-    as addresses (their address differs between preview and the live server). */
+/** Keep only uploaded photos (http…) or deleted ones (""). Built-in photos are never stored. */
 export function onlyUploaded(p: Record<string, string>): Record<string, string> {
   return Object.fromEntries(Object.entries(p || {}).filter(([k, v]) => v === "" || (v && /^https?:\/\//.test(v) && v !== DEFAULT_PHOTOS[k])));
 }
 
-/** Merge rows from the database over the defaults. Anything missing keeps its default. */
+/** Merge rows from the database over the defaults. */
 export function mergeRows(rows: { key: string; value: unknown }[] | null | undefined): SiteData {
-  const out: SiteData = { ...DEFAULTS, PHOTOS: { ...DEFAULT_PHOTOS } };
+  const out: SiteData = structuredClone(DEFAULTS);
   for (const [name, key] of Object.entries(KEYS) as [keyof SiteData, string][]) {
-    const row = rows?.find((r) => r.key === key);
-    if (!row || row.value == null) continue;
-    if (name === "PHOTOS") out.PHOTOS = { ...DEFAULT_PHOTOS, ...onlyUploaded(row.value as Record<string, string>) };
-    else if (name === "CONTACT") out.CONTACT = { ...CONTACT, ...(row.value as Contact) };
-    else if (name === "HERO") out.HERO = { ...DEFAULTS.HERO, ...(row.value as Hero) };
-    else if (Array.isArray(row.value)) (out as any)[name] = row.value;
+    const v = rows?.find((r) => r.key === key)?.value;
+    if (v == null) continue;
+    if (name === "PHOTOS") out.PHOTOS = { ...DEFAULT_PHOTOS, ...onlyUploaded(v as Record<string, string>) };
+    else if (name === "HERO" || name === "TOURS" || name === "CONTACT") (out as any)[name] = { ...(DEFAULTS as any)[name], ...(v as object) };
+    else if (Array.isArray(v)) (out as any)[name] = v;
   }
-  // phone/WhatsApp links follow the numbers typed in the admin
-  const digits = (s: string) => s.replace(/[^\d+]/g, "");
-  out.CONTACT = {
-    ...out.CONTACT,
-    phoneHref: "tel:" + digits(out.CONTACT.phone),
-    companyHref: "tel:" + digits(out.CONTACT.company),
-    whatsapp: out.CONTACT.whatsapp || "https://wa.me/" + digits(out.CONTACT.phone).replace("+", ""),
-  };
   return out;
 }
-
-const Ctx = createContext<SiteData>(DEFAULTS);
-
-export function SiteProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<SiteData>(() => {
-    try {
-      const cached = localStorage.getItem("onboard-site-cache");
-      if (cached) return mergeRows(JSON.parse(cached));
-    } catch { /* ignore */ }
-    return DEFAULTS;
-  });
-
-  useEffect(() => {
-    let alive = true;
-    const load = async () => {
-      const { data: rows, error } = await supabase.from("content").select("key,value");
-      if (!alive || error || !rows) return;
-      setData(mergeRows(rows));
-      try { localStorage.setItem("onboard-site-cache", JSON.stringify(rows)); } catch { /* ignore */ }
-    };
-    load();
-
-    // Live: whenever the admin saves, every open page updates by itself
-    const channel = supabase
-      .channel("site-content-" + Math.random().toString(36).slice(2))
-      .on("postgres_changes", { event: "*", schema: "public", table: "content" }, () => load())
-      .subscribe();
-
-    // Fallback: refresh when the visitor comes back to the tab
-    const onFocus = () => { if (document.visibilityState === "visible") load(); };
-    document.addEventListener("visibilitychange", onFocus);
-    window.addEventListener("focus", onFocus);
-
-    return () => {
-      alive = false;
-      supabase.removeChannel(channel);
-      document.removeEventListener("visibilitychange", onFocus);
-      window.removeEventListener("focus", onFocus);
-    };
-  }, []);
-
-  return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
-}
-
-export const useSite = () => useContext(Ctx);

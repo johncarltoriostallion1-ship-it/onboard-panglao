@@ -17,6 +17,7 @@
 :root{--ink:#0b3038;--deep:#0c3f49;--deeper:#08313a;--sea:#0e9aa7;--foam:#e8f5f3;--paper:#fff;--sun:#f0b429;--muted:#48666c;--line:#cfe3e1;
 --pad:clamp(20px,4vw,56px);--gap:clamp(72px,10vw,136px)}
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
 img,video{max-width:100%;display:block}
@@ -146,6 +147,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 .pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,2.6vw,2.2rem);margin-top:clamp(2.2rem,5vw,4rem)}
 .pk{display:grid;grid-template-columns:42% 1fr;background:var(--paper)}
 .pk img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.pk.no-ph{grid-template-columns:1fr}
 .pk div{padding:clamp(1.1rem,2.2vw,1.9rem)}
 .pk ul{margin-top:.8rem;display:grid;gap:.35rem}
 .pk li{padding-left:1.1rem;position:relative}
@@ -327,16 +329,16 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 <main id="main">
 <section class="hero" id="top">
   <picture>
-    <source media="(max-width:699px)" srcset="img/hero-m.webp" width="900" height="1434">
-    <img src="img/hero.webp" width="1911" height="823" alt="The woven heart landmark on the white beach in front of Onboard Panglao, with turquoise sea behind it" fetchpriority="high">
+    <source data-photo="heroMobile" media="(max-width:699px)" srcset="img/hero-m.webp" width="900" height="1434">
+    <img data-photo="hero" src="img/hero.webp" width="1911" height="823" alt="The woven heart landmark on the white beach in front of Onboard Panglao, with turquoise sea behind it" fetchpriority="high">
   </picture>
   <div class="wrap">
-    <span class="script pre">Your perfect</span>
-    <h1><span class="ln"><span>Beach</span></span><span class="ln"><span>Escape</span></span></h1>
-    <span class="script post">awaits you!</span>
-    <p class="sub">Affordable, hassle-free beachfront resort in Panglao, Bohol. Rooms, restaurant, island hopping and countryside tour packages.</p>
+    <span class="script pre" data-t="hero.pre">Your perfect</span>
+    <h1><span class="ln"><span data-t="hero.line1">Beach</span></span><span class="ln"><span data-t="hero.line2">Escape</span></span></h1>
+    <span class="script post" data-t="hero.post">awaits you!</span>
+    <p class="sub" data-t="hero.sub">Affordable, hassle-free beachfront resort in Panglao, Bohol. Rooms, restaurant, island hopping and countryside tour packages.</p>
     <div class="cta">
-      <a class="btn" href="https://m.me/100028289168564">Book via Messenger</a>
+      <a class="btn" data-c="messenger" href="https://m.me/100028289168564">Book via Messenger</a>
       <a class="btn ghost" href="#videos">Watch the resort</a>
     </div>
     <ul class="facts">
@@ -370,8 +372,8 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
       </dl>
     </div>
     <div class="duo rv">
-      <img src="img/p01.webp" width="1000" height="1000" loading="lazy" alt="The wooden tiki gate and bamboo house at the entrance to Onboard Panglao">
-      <img src="img/p36.webp" width="1100" height="825" loading="lazy" alt="Guests taking a selfie on the beach in front of the resort">
+      <img data-photo="about1" src="img/p01.webp" width="1000" height="1000" loading="lazy" alt="The wooden tiki gate and bamboo house at the entrance to Onboard Panglao">
+      <img data-photo="about2" src="img/p36.webp" width="1100" height="825" loading="lazy" alt="Guests taking a selfie on the beach in front of the resort">
     </div>
   </div>
 </section>
@@ -390,7 +392,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   <div class="wrap">
     <h2 class="rv">Find your perfect stay.</h2>
     <p class="lede rv">Comfortable rooms for every budget, front beach access included. Rooms offer the extra conveniences that make you and your family's stay more enjoyable and restful.</p>
-    <div class="rooms-grid">
+    <div class="rooms-grid" id="rooms-grid">
       <article class="room rv">
         <div class="room-ph" data-photos="img/p07.webp,img/p08.webp"><img src="img/p07.webp" width="900" height="675" loading="lazy" alt="Barkadas Room"><button class="ph-nav prev" type="button" aria-label="Previous photo of Barkadas Room">&lsaquo;</button><button class="ph-nav next" type="button" aria-label="Next photo of Barkadas Room">&rsaquo;</button><span class="ph-count">1 / 2</span></div>
         <div><h3>Barkadas Room</h3><p class="specs">Capacity of 12 pax, split-type aircon</p><ul class="tags"><li>Minimum of 6 pax</li><li>No breakfast</li></ul></div>
@@ -437,14 +439,14 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
         <table>
           <caption>Extra person rates</caption>
           <thead><tr><th scope="col">Age</th><th scope="col">AC rooms</th><th scope="col">Fan room</th></tr></thead>
-          <tbody>
+          <tbody id="extra-body">
             <tr><th scope="row">Ages 11 and up</th><td>+₱650</td><td>+₱450</td></tr>
             <tr><th scope="row">Ages 4 to 10</th><td>+₱500</td><td>+₱350</td></tr>
           </tbody>
         </table>
         <small>Breakfast not included for additional persons.</small>
       </div>
-      <a class="btn inkbtn" href="https://m.me/100028289168564">Book via Messenger</a>
+      <a class="btn inkbtn" data-c="messenger" href="https://m.me/100028289168564">Book via Messenger</a>
     </div>
   </div>
 </section>
@@ -453,7 +455,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   <div class="wrap">
     <h2 class="rv">Curated to keep things easy.</h2>
     <p class="lede rv">Special packages for groups, island hopping and the Bohol countryside. Message us and we will arrange the rest.</p>
-    <div class="pk-grid">
+    <div class="pk-grid" id="pk-grid">
       <article class="pk rv">
         <img src="img/p03.webp" width="1100" height="1752" loading="lazy" alt="The Onboard Panglao gate opening onto the beach">
         <div>
@@ -493,7 +495,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
     <h2 class="rv">Explore Bohol's countryside.</h2>
     <p class="lede rv">Six stops that make up the classic Bohol day: hills, wildlife, river and heritage.</p>
     <div class="cols">
-      <ol class="route rv">
+      <ol class="route rv" id="route">
         <li>Chocolate Hills</li>
         <li>Philippine Tarsier Sanctuary</li>
         <li>Loboc River Cruise</li>
@@ -501,18 +503,18 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
         <li>Baclayon Church</li>
         <li>Blood Compact Shrine</li>
       </ol>
-      <div class="shot rv"><img src="img/p28.webp" width="1100" height="825" loading="lazy" alt="A tour group gathered under the Onboard Panglao gate before heading out"></div>
+      <div class="shot rv"><img data-photo="toursShot" src="img/p28.webp" width="1100" height="825" loading="lazy" alt="A tour group gathered under the Onboard Panglao gate before heading out"></div>
     </div>
     <div class="water">
       <div class="trio rv">
-        <img src="img/p31.webp" width="1100" height="1100" loading="lazy" alt="Two guests high-fiving on an outrigger boat in clear blue water">
-        <img src="img/p32.webp" width="1100" height="1100" loading="lazy" alt="A sea turtle swimming over the reef">
-        <img src="img/p38.webp" width="1100" height="2441" loading="lazy" alt="A starfish on the sandy sea floor in shallow water">
+        <img data-photo="water1" src="img/p31.webp" width="1100" height="1100" loading="lazy" alt="Two guests high-fiving on an outrigger boat in clear blue water">
+        <img data-photo="water2" src="img/p32.webp" width="1100" height="1100" loading="lazy" alt="A sea turtle swimming over the reef">
+        <img data-photo="water3" src="img/p38.webp" width="1100" height="2441" loading="lazy" alt="A starfish on the sandy sea floor in shallow water">
       </div>
       <div class="rv">
-        <h3>Private Panglao island hopping.</h3>
-        <p class="lede">Dolphin Watching, Balicasag Island and Virgin Island: the perfect spot to walk in shallow waters and take stunning photos.</p>
-        <div class="tip"><b>Traveler tip</b>Book a private boat or car if you need to be back by a specific time. Shared boats travel as one group, so everyone waits for the slowest passengers.</div>
+        <h3 data-t="tours.waterTitle">Private Panglao island hopping.</h3>
+        <p class="lede" data-t="tours.waterText">Dolphin Watching, Balicasag Island and Virgin Island: the perfect spot to walk in shallow waters and take stunning photos.</p>
+        <div class="tip"><b>Traveler tip</b><span data-t="tours.tip">Book a private boat or car if you need to be back by a specific time. Shared boats travel as one group, so everyone waits for the slowest passengers.</span></div>
       </div>
     </div>
   </div>
@@ -522,7 +524,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   <div class="wrap">
     <h2 class="rv">Moments worth remembering.</h2>
     <p class="lede rv">Small, warm scenes from around the resort, the kind guests keep going home with.</p>
-    <div class="wall rv">
+    <div class="wall rv" id="wall">
       <img src="img/p25.webp" width="900" height="1200" loading="lazy" alt="The resort team posing under the gate">
       <img src="img/p33.webp" width="900" height="675" loading="lazy" alt="Guests at dinner in the open-air restaurant at night">
       <img src="img/p46.webp" width="900" height="1200" loading="lazy" alt="Guests having lunch beside the woven heart landmark">
@@ -593,7 +595,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
     <p class="rv">Onboard began as a home welcoming friends of friends: travelers who wanted the beach without the buffet queues. Years later, that spirit hasn't changed. Every stay still feels a little like being invited over: shared meals, familiar faces at the bar, and hosts who genuinely want to know how your day went.</p>
     <p class="rv">That's the Filipino hospitality we grew up with, and it's the one thing we refuse to compromise on.</p>
   </div>
-  <img src="img/p39.webp" width="1100" height="825" loading="lazy" alt="Guests sharing dinner at a long table at the resort at night">
+  <img data-photo="story" src="img/p39.webp" width="1100" height="825" loading="lazy" alt="Guests sharing dinner at a long table at the resort at night">
 </section>
 
 <section class="contact" id="contact">
@@ -602,14 +604,14 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
       <span class="script rv">see you at the gate</span>
       <h2 class="rv">Ready to book your getaway?</h2>
       <p class="lede rv">Message us for more info. We're happy to help plan your perfect Bohol trip.</p>
-      <p class="addr rv"><b>Sitio Daorong, Danao, Panglao, Bohol</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Onboard+Panglao+Beach+Resort+Danao+Panglao+Bohol">Open in Google Maps</a></p>
+      <p class="addr rv"><b data-ct="address">Sitio Daorong, Danao, Panglao, Bohol</b><br><a data-c="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Onboard+Panglao+Beach+Resort+Danao+Panglao+Bohol">Open in Google Maps</a></p>
     </div>
     <div class="ways rv">
-      <a href="https://m.me/100028289168564"><span>Messenger</span><b>Chat with us instantly</b><i aria-hidden="true">&rarr;</i></a>
-      <a href="https://wa.me/639922160080"><span>WhatsApp</span><b>+63 992 216 0080</b><i aria-hidden="true">&rarr;</i></a>
-      <a href="tel:+639922160080"><span>Call / Text</span><b>+63 992 216 0080</b><i aria-hidden="true">&rarr;</i></a>
-      <a href="tel:+639959401799"><span>Company line</span><b>+63 995 940 1799</b><i aria-hidden="true">&rarr;</i></a>
-      <a href="mailto:onboardpanglaobeachresort@gmail.com"><span>Email</span><b class="sm">onboardpanglaobeachresort@gmail.com</b><i aria-hidden="true">&rarr;</i></a>
+      <a data-c="messenger" href="https://m.me/100028289168564"><span>Messenger</span><b>Chat with us instantly</b><i aria-hidden="true">&rarr;</i></a>
+      <a data-c="whatsapp" href="https://wa.me/639922160080"><span>WhatsApp</span><b data-ct="phone">+63 992 216 0080</b><i aria-hidden="true">&rarr;</i></a>
+      <a data-c="phone" href="tel:+639922160080"><span>Call / Text</span><b data-ct="phone">+63 992 216 0080</b><i aria-hidden="true">&rarr;</i></a>
+      <a data-c="company" href="tel:+639959401799"><span>Company line</span><b data-ct="company">+63 995 940 1799</b><i aria-hidden="true">&rarr;</i></a>
+      <a data-c="email" href="mailto:onboardpanglaobeachresort@gmail.com"><span>Email</span><b class="sm" data-ct="email">onboardpanglaobeachresort@gmail.com</b><i aria-hidden="true">&rarr;</i></a>
     </div>
   </div>
 </section>
@@ -629,8 +631,8 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 </footer>
 
 <div class="bar">
-  <a href="https://m.me/100028289168564">Book via Messenger</a>
-  <a href="tel:+639922160080">Call us</a>
+  <a data-c="messenger" href="https://m.me/100028289168564">Book via Messenger</a>
+  <a data-c="phone" href="tel:+639922160080">Call us</a>
 </div>
 
 <script>
@@ -640,13 +642,6 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   var mb=d.querySelector('.menu-btn'),nav=d.getElementById('nav');
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
-  // room photo browsing
-  d.querySelectorAll('.room-ph[data-photos]').forEach(function(box){
-    var list=box.dataset.photos.split(','),i=0,img=box.querySelector('img'),cnt=box.querySelector('.ph-count');
-    function show(n){i=(n+list.length)%list.length;img.src=list[i];cnt.textContent=(i+1)+' / '+list.length}
-    box.querySelector('.prev').addEventListener('click',function(){show(i-1)});
-    box.querySelector('.next').addEventListener('click',function(){show(i+1)});
-  });
   // motion
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function start(){root.classList.add('go')}
@@ -657,6 +652,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   window.__ready=true;
 })();
 </script>
+<script type="module" src="/src/content.ts"></script>
 <script type="module" src="/src/reels.ts"></script>
 <script type="module" src="/src/reviews.ts"></script>
 </body>

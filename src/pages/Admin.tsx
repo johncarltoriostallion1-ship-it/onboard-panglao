@@ -22,32 +22,27 @@ const SCHEMAS: Record<string, { title: string; item: string; fields: Field[]; bl
     titleOf: (x) => x.title,
   },
   ROOMS: {
-    title: "Rooms & rates", item: "room",
+    title: "Rooms", item: "room",
     fields: [
       { k: "name", label: "Room name", type: "text" },
       { k: "price", label: "Price per night (₱)", type: "number" },
-      { k: "capacity", label: "Capacity (pax)", type: "number" },
-      { k: "note", label: "Line under the price", type: "text" },
-      { k: "cooling", label: "Aircon or fan", type: "select", options: ["Aircon", "Fan"] },
-      { k: "breakfast", label: "Breakfast (empty = none)", type: "text" },
-      { k: "group", label: "Group / barkada room", type: "bool" },
-      { k: "features", label: "Features", type: "strings", wide: true },
-      { k: "photos", label: "Photos", type: "images", wide: true },
+      { k: "specs", label: "Short details (capacity, aircon, shower…)", type: "text", wide: true },
+      { k: "guests", label: "Guests tag (e.g. 2 pax)", type: "text" },
+      { k: "breakfast", label: "Breakfast", type: "select", options: ["Free breakfast", "No breakfast", "Without breakfast"] },
+      { k: "photos", label: "Photos (first one shows first)", type: "images", wide: true },
     ],
-    blank: () => ({ slug: "room-" + Date.now(), name: "New room", price: 0, unit: "per night", capacity: 2, note: "", cooling: "Aircon", breakfast: null, features: [], photos: [] }),
+    blank: () => ({ name: "New room", specs: "", guests: "2 pax", breakfast: "Free breakfast", price: 0, photos: [] }),
     titleOf: (x) => `${x.name} — ₱${Number(x.price || 0).toLocaleString("en-PH")}`,
   },
   PACKAGES: {
-    title: "Special packages", item: "package",
+    title: "Packages", item: "package",
     fields: [
-      { k: "name", label: "Package name", type: "text" },
-      { k: "price", label: "Price line (optional)", type: "text" },
-      { k: "summary", label: "Short description (optional)", type: "textarea", wide: true },
-      { k: "items", label: "What's included", type: "strings", wide: true },
-      { k: "note", label: "Note (optional)", type: "textarea", wide: true },
       { k: "photo", label: "Photo", type: "image" },
+      { k: "name", label: "Package name", type: "text", wide: true },
+      { k: "items", label: "What's included (one per line)", type: "strings", wide: true },
+      { k: "note", label: "Note under the list (optional)", type: "textarea", wide: true },
     ],
-    blank: () => ({ slug: "pkg-" + Date.now(), name: "New package", summary: "", items: [], photo: "" }),
+    blank: () => ({ name: "New package", items: [], note: "", photo: "" }),
     titleOf: (x) => x.name,
   },
   GALLERY: {
@@ -66,7 +61,6 @@ const SCHEMAS: Record<string, { title: string; item: string; fields: Field[]; bl
       { k: "from", label: "Where from", type: "text" },
       { k: "rating", label: "Stars (1–5, empty = none)", type: "number" },
       { k: "text", label: "Review", type: "textarea", wide: true },
-      { k: "photo", label: "Photo (optional)", type: "image" },
     ],
     blank: () => ({ name: "", from: "", text: "" }),
     titleOf: (x) => x.name || "Review",
@@ -88,19 +82,34 @@ const CONTACT_FIELDS: Field[] = [
   { k: "whatsapp", label: "WhatsApp link", type: "text", wide: true },
   { k: "phone", label: "Call / Text number", type: "text" },
   { k: "company", label: "Company line", type: "text" },
-  { k: "email", label: "Email", type: "text" },
-  { k: "location", label: "Location", type: "text" },
+  { k: "email", label: "Email", type: "text", wide: true },
+  { k: "address", label: "Address", type: "text", wide: true },
+  { k: "maps", label: "Google Maps link", type: "text", wide: true },
 ];
 const HERO_FIELDS: Field[] = [
-  { k: "title", label: "Headline (white part)", type: "text" },
-  { k: "accent", label: "Headline (orange part)", type: "text" },
-  { k: "sub", label: "Line under the headline", type: "text", wide: true },
+  { k: "pre", label: "Small yellow line on top", type: "text" },
+  { k: "post", label: "Yellow tag below", type: "text" },
+  { k: "line1", label: "Big headline — line 1", type: "text" },
+  { k: "line2", label: "Big headline — line 2", type: "text" },
+  { k: "sub", label: "Line under the headline", type: "textarea", wide: true },
+];
+const TOURS_FIELDS: Field[] = [
+  { k: "stops", label: "Countryside tour stops (numbered list)", type: "strings", wide: true },
+  { k: "waterTitle", label: "Island hopping — title", type: "text", wide: true },
+  { k: "waterText", label: "Island hopping — text", type: "textarea", wide: true },
+  { k: "tip", label: "Traveler tip (yellow box)", type: "textarea", wide: true },
 ];
 
-type Tab = "REELS" | "PHOTOS" | "ROOMS" | "PACKAGES" | "GALLERY" | "REVIEWS" | "CONTACT";
+type Tab = "REELS" | "PHOTOS" | "ROOMS" | "PACKAGES" | "TOURS" | "GALLERY" | "REVIEWS" | "CONTACT";
 const TABS: { id: Tab; label: string; keys: (keyof SiteData)[] }[] = [
   { id: "REELS", label: "Videos", keys: ["REELS"] },
+  { id: "PHOTOS", label: "Top & photos", keys: ["HERO", "PHOTOS"] },
+  { id: "ROOMS", label: "Rooms & rates", keys: ["ROOMS", "EXTRA_RATES"] },
+  { id: "PACKAGES", label: "Packages", keys: ["PACKAGES"] },
+  { id: "TOURS", label: "Tours", keys: ["TOURS"] },
+  { id: "GALLERY", label: "Gallery", keys: ["GALLERY"] },
   { id: "REVIEWS", label: "Reviews", keys: ["REVIEWS"] },
+  { id: "CONTACT", label: "Contact", keys: ["CONTACT"] },
 ];
 
 /* ================= ADMIN ROOT ================= */
@@ -201,7 +210,7 @@ function Dashboard({ email }: { email: string }) {
     setSaving(false);
     if (error) return flash("Save failed: " + error.message, false);
     setSaved((s) => { if (!s) return s; const n: any = { ...s }; keys.forEach((k) => (n[k] = structuredClone((draft as any)[k]))); return n; });
-    try { localStorage.removeItem("onboard-site-cache"); } catch { /* ignore */ }
+    try { ["onboard-site-cache", "onboard-content", "onboard-reels", "onboard-reviews-v2"].forEach((k) => localStorage.removeItem(k)); } catch { /* ignore */ }
     flash("Saved. The website is updated.");
   };
   const discard = () => setDraft((d) => {
@@ -250,7 +259,7 @@ function Dashboard({ email }: { email: string }) {
         {tab === "PHOTOS" && (
           <>
             <section className="adm-card">
-              <h3>Homepage headline</h3>
+              <h3>Top of the page (headline)</h3>
               <ObjectEditor fields={HERO_FIELDS} value={draft.HERO} onChange={(v) => setPart("HERO", v)} folder="hero" />
             </section>
             <PhotosEditor value={draft.PHOTOS} onChange={(v) => setPart("PHOTOS", v)} />
@@ -266,6 +275,8 @@ function Dashboard({ email }: { email: string }) {
         )}
 
         {tab === "PACKAGES" && <ListEditor schema={SCHEMAS.PACKAGES} value={draft.PACKAGES} onChange={(v) => setPart("PACKAGES", v)} folder="packages" />}
+
+        {tab === "TOURS" && <section className="adm-card"><ObjectEditor fields={TOURS_FIELDS} value={draft.TOURS} onChange={(v) => setPart("TOURS", v)} folder="tours" /></section>}
 
         {tab === "GALLERY" && <GalleryEditor value={draft.GALLERY} onChange={(v) => setPart("GALLERY", v)} />}
 
@@ -436,7 +447,7 @@ function GalleryEditor({ value, onChange }: { value: { src: string; alt: string 
   const move = (i: number, d: number) => { const j = i + d; if (j < 0 || j >= value.length) return; const n = [...value]; [n[i], n[j]] = [n[j], n[i]]; onChange(n); };
   return (
     <>
-      <p className="adm-muted" style={{ marginBottom: 14 }}>{value.length} photos · the first 5 also show on the homepage.</p>
+      <p className="adm-muted" style={{ marginBottom: 14 }}>{value.length} photos in "Moments worth remembering". Use the arrows to reorder.</p>
       <div className="adm-gallery">
         <label className="adm-gal add">
           {busy ? "Uploading…" : <><Plus size={20} /> Add photos</>}
