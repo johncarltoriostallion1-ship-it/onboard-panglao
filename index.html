@@ -1,17 +1,584 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Onboard Panglao Beach Resort | Beachfront Stay in Panglao, Bohol</title>
-    <meta name="description" content="Affordable beachfront rooms in Panglao, Bohol. Free breakfast on most rooms, bar and restaurant, island hopping and countryside tours. Book via Messenger." />
-    <link rel="preconnect" href="https://azrmegimaqjzyoraotpg.supabase.co" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="icon" href="data:," />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboard Panglao Beach Resort - Beachfront Escape in Bohol</title>
+<meta name="description" content="Affordable, hassle-free beachfront resort in Panglao, Bohol. Rooms, restaurant, island hopping and countryside tour packages.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://azrmegimaqjzyoraotpg.supabase.co">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:699px)">
+<script>document.documentElement.classList.add('anim');setTimeout(function(){if(!window.__ready)document.documentElement.classList.remove('anim')},3000)</script>
+<style>
+:root{--ink:#0b3038;--deep:#0c3f49;--deeper:#08313a;--sea:#0e9aa7;--foam:#e8f5f3;--paper:#fff;--sun:#f0b429;--muted:#48666c;--line:#cfe3e1;
+--pad:clamp(20px,4vw,56px);--gap:clamp(72px,10vw,136px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,video{max-width:100%;display:block}
+img{height:auto}
+a{color:inherit}
+:where(ul,ol,dl,dd,figure,blockquote,h1,h2,h3,p){margin:0;padding:0}
+:where(ul,ol){list-style:none}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+section{padding-block:var(--gap);position:relative}
+h1,h2,h3{font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:.005em}
+h2{font-size:clamp(2.3rem,5.4vw,4.75rem);max-width:16ch}
+h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
+.script{font-family:"Kaushan Script",cursive;text-transform:none;font-weight:400;font-stretch:100%;letter-spacing:0}
+.lede{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:56ch;color:var(--muted);margin-top:1.1rem}
+.dark{background:var(--deep);color:#fff;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px)}
+.dark .lede{color:#cfe6e4}
+.foam{background:var(--foam)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.6rem;font-weight:700;font-stretch:80%;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;text-decoration:none;border:2px solid var(--sun);background:var(--sun);color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#ffc94a}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.inkbtn{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.inkbtn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+.top{position:absolute;inset:0 0 auto 0;z-index:20;color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:18px}
+.brand{font-stretch:68%;font-weight:800;font-size:1.35rem;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;gap:clamp(.9rem,2vw,2rem);align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-stretch:80%;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem;padding:.6rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--sun)}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:0;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--deeper);overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{animation:drift 26s ease-in-out infinite alternate;animation-play-state:paused}
+.go .hero picture img{animation-play-state:running}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,38,46,.86) 0%,rgba(6,38,46,.55) 38%,rgba(6,38,46,.08) 68%),linear-gradient(0deg,rgba(6,38,46,.7) 0%,rgba(6,38,46,0) 42%),linear-gradient(180deg,rgba(6,38,46,.5) 0%,rgba(6,38,46,0) 22%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:96px clamp(84px,11vh,112px)}
+.hero .pre{font-size:clamp(2rem,min(4.6vw,6.5vh),4rem);color:var(--sun);line-height:1;display:block;margin-bottom:.1em}
+.hero h1{font-size:clamp(3.6rem,min(12.5vw,16vh),10.5rem);line-height:.9;font-weight:900}
+.hero h1 .ln{display:block;overflow:hidden;padding-top:.04em}
+.hero h1 .ln>span{display:block}
+.hero .post{display:inline-block;font-size:clamp(1.7rem,3.8vw,3.2rem);line-height:1;background:var(--sun);color:var(--ink);padding:.28em .7em .34em;transform:rotate(-2.5deg);margin:.35em 0 0 .2em;clip-path:polygon(1% 8%,99% 0,100% 88%,97% 100%,2% 94%,0 40%)}
+.hero .sub{max-width:40ch;font-size:clamp(1.05rem,1.4vw,1.25rem);margin-top:1.6rem;color:#eaf6f5}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,auto);gap:0 clamp(1rem,3vw,2.6rem);margin-top:clamp(1.6rem,4vh,2.6rem);padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.35);width:fit-content;max-width:100%}
+.facts li{font-stretch:80%;font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:.86rem}
+.facts b{display:block;font-size:1.25rem;font-weight:800;color:var(--sun);letter-spacing:.02em}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(28px,5vw,70px);z-index:3;display:block;fill:var(--paper)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 2rem;margin-top:2rem}
+.ticks li{position:relative;padding-left:1.7rem;line-height:1.4}
+.ticks li::before{content:"";position:absolute;left:0;top:.38em;width:.95rem;height:.5rem;border-left:3px solid var(--sea);border-bottom:3px solid var(--sea);transform:rotate(-45deg)}
+.amen{margin-top:2.4rem;border-top:2px solid var(--ink)}
+.amen div{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.amen dt{font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.amen dd{color:var(--muted)}
+.duo{position:relative;padding:0 0 14% 12%}
+.duo img{width:100%;aspect-ratio:1/1.08;object-fit:cover}
+.duo img+img{position:absolute;left:0;bottom:0;width:52%;aspect-ratio:4/3;border:8px solid var(--paper)}
+
+/* videos */
+.vid-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.vid-head .script{font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--sun)}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem);margin-top:clamp(2rem,4vw,3.4rem)}
+.reels[data-n="1"]{grid-template-columns:minmax(0,420px)}
+.reels[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reels[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vc-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#041d22;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+.vc-media.playing{border-color:var(--sun)}
+.vc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(8,49,58,.72);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .25s;z-index:2}
+.vc-play:hover{background:var(--sun);color:var(--ink)}
+.vc-play svg{width:24px;height:24px}
+.vc-media.playing .vc-play{opacity:0}
+.vc-media.playing:hover .vc-play{opacity:1}
+.vc-meta{padding-top:.9rem}
+.vc-meta small{display:block;color:var(--sun);font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.vc-meta b{display:block;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem;line-height:1.15;margin-top:.2rem}
+.vc-meta span{display:block;color:#cfe6e4;font-size:.92rem}
+
+/* rooms */
+.rooms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,3.5vw,3.2rem) clamp(1.2rem,3vw,2.6rem);margin-top:clamp(2.2rem,5vw,4rem)}
+.room{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:start}
+.room-ph{grid-column:1/-1;position:relative;background:var(--foam)}
+.room-ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:rgba(8,49,58,.72);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;transition:background .2s}
+.ph-nav:hover{background:var(--ink)}
+.ph-nav.prev{left:0}.ph-nav.next{right:0}
+.ph-count{position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;font-size:.82rem;font-weight:600;padding:.25rem .6rem;letter-spacing:.05em}
+.room h3{margin-top:.9rem}
+.room .specs{color:var(--muted);margin-top:.3rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.tags li{font-size:.84rem;font-weight:600;font-stretch:85%;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid var(--ink);padding:.2rem .55rem}
+.tags li.yes{background:var(--ink);color:#fff}
+.price{margin-top:.8rem;text-align:right;font-size:.86rem;color:var(--muted);white-space:nowrap}
+.price b{display:block;font-stretch:68%;font-weight:900;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1;color:var(--ink)}
+.extra{margin-top:clamp(2.6rem,6vw,4.6rem);display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;border-top:2px solid var(--ink);padding-top:1.6rem}
+.extra table{border-collapse:collapse;width:100%;max-width:560px}
+.extra th,.extra td{text-align:left;padding:.55rem 1.2rem .55rem 0;border-bottom:1px solid var(--line)}
+.extra th{font-stretch:80%;text-transform:uppercase;letter-spacing:.05em;font-size:.88rem}
+.extra caption{text-align:left;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:1.4rem;padding-bottom:.4rem}
+.extra small{display:block;color:var(--muted);margin-top:.7rem}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,2.6vw,2.2rem);margin-top:clamp(2.2rem,5vw,4rem)}
+.pk{display:grid;grid-template-columns:42% 1fr;background:var(--paper)}
+.pk img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.pk div{padding:clamp(1.1rem,2.2vw,1.9rem)}
+.pk ul{margin-top:.8rem;display:grid;gap:.35rem}
+.pk li{padding-left:1.1rem;position:relative}
+.pk li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;background:var(--sun);transform:rotate(45deg)}
+.pk p{margin-top:.8rem;color:var(--muted);font-size:.98rem}
+.pk-why{columns:2;column-gap:2.4rem;margin-top:1.6rem;max-width:880px;color:var(--muted)}
+.pk-why li{break-inside:avoid;padding:.2rem 0}
+
+/* tours */
+.tours .wrap>.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start;margin-top:clamp(2rem,4vw,3.4rem)}
+.route{counter-reset:s;border-left:2px dashed rgba(255,255,255,.45);margin-left:1.1rem}
+.route li{counter-increment:s;position:relative;padding:.15rem 0 1.5rem 2.4rem;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.1}
+.route li::before{content:counter(s);position:absolute;left:-1.15rem;top:0;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--sun);color:var(--ink);font-size:1.05rem;display:grid;place-items:center}
+.route li:last-child{padding-bottom:0}
+.tours .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.water{margin-top:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.water .trio{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:.7rem}
+.water .trio img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.water .trio img:first-child{grid-row:1/3;aspect-ratio:auto}
+.water h3{font-size:clamp(1.9rem,3.6vw,3.2rem)}
+.tip{margin-top:1.6rem;background:var(--sun);color:var(--ink);padding:1.1rem 1.3rem}
+.tip b{display:block;font-stretch:75%;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+
+/* moments */
+.wall{columns:4;column-gap:.7rem;margin-top:clamp(2.2rem,5vw,4rem)}
+.wall img{width:100%;max-height:540px;object-fit:cover;margin-bottom:.7rem;break-inside:avoid}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,4rem);margin-top:clamp(2.2rem,5vw,4rem)}
+.rev blockquote{border-top:4px solid var(--sea);padding-top:1.3rem}
+.rev p{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.5}
+.rev footer{margin-top:1.1rem;font-stretch:80%;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.rev footer span{display:block;font-weight:500;color:var(--muted);font-size:.88rem}
+
+/* story */
+.story{padding:0;display:grid;grid-template-columns:1fr 1fr}
+.story>div{padding:var(--gap) var(--pad) var(--gap) max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)))}
+.story p{margin-top:1.2rem;max-width:52ch;color:#e3f1f0}
+.story img{width:100%;height:100%;object-fit:cover;min-height:420px}
+
+/* contact */
+.contact{background:var(--sun)}
+.contact .script{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+.contact .lede{color:var(--ink)}
+.ways{border-top:2px solid var(--ink)}
+.ways a{display:grid;grid-template-columns:8.5rem 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(11,48,56,.35);text-decoration:none;transition:padding .2s}
+.ways a:hover{padding-left:.6rem}
+.ways span{font-stretch:80%;text-transform:uppercase;letter-spacing:.07em;font-size:.86rem;font-weight:700}
+.ways b{font-stretch:72%;font-weight:800;font-size:clamp(1.15rem,2vw,1.6rem);overflow-wrap:anywhere}
+.ways b.sm{font-size:clamp(1rem,1.45vw,1.3rem)}
+.ways i{font-style:normal;font-weight:800}
+.addr{margin-top:1.4rem}
+
+/* footer */
+.foot{background:var(--deeper);color:#d6e9e7;padding-block:clamp(2.6rem,5vw,4rem) 6.5rem}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.6rem 3rem}
+.foot .brand{color:#fff;font-size:1.6rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.foot nav a{display:inline-block;padding:.6rem 0;min-height:44px}
+.foot small{display:block;width:100%;border-top:1px solid rgba(255,255,255,.2);padding-top:1.1rem;font-size:.88rem}
+
+/* mobile book bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;background:var(--ink)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:54px;text-decoration:none;font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:.06em;font-size:.92rem;color:#fff}
+.bar a:first-child{background:var(--sun);color:var(--ink)}
+
+@media (max-width:980px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deeper);flex-direction:column;align-items:stretch;gap:0;padding:.4rem var(--pad) 1rem}
+  .nav.open{display:flex}
+  .nav a{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.15)}
+  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .9rem;background:transparent;border:2px solid #fff;color:#fff;font:inherit;font-weight:700;font-stretch:80%;text-transform:uppercase;letter-spacing:.08em;font-size:.86rem;cursor:pointer}
+  .about .wrap,.tours .wrap>.cols,.water,.contact .wrap,.story{grid-template-columns:1fr}
+  .pk-grid,.rev{grid-template-columns:1fr}
+  .wall{columns:3}
+  .story>div{padding-inline:var(--pad)}
+  .extra{grid-template-columns:1fr}
+  .reels,.reels[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:699px){
+  .hero::after{background:linear-gradient(0deg,rgba(6,38,46,.95) 0%,rgba(6,38,46,.82) 38%,rgba(6,38,46,.3) 58%,rgba(6,38,46,0) 72%),linear-gradient(180deg,rgba(6,38,46,.55) 0%,rgba(6,38,46,0) 18%)}
+  .hero picture{top:-80px}
+  .hero picture img{object-position:50% 0}
+  .hero h1{font-size:3.3rem}
+  .hero .sub{margin-top:1rem}
+  .hero .cta{margin-top:1.1rem}
+  .facts{display:none}
+  .hero .cta{flex-wrap:nowrap}
+  .hero .cta .btn{flex:1;padding-inline:.5rem;font-size:.8rem;letter-spacing:.04em;white-space:nowrap}
+  .ticks{grid-template-columns:1fr}
+  .amen div{grid-template-columns:1fr;gap:.1rem}
+  .rooms-grid{grid-template-columns:1fr}
+  .pk{grid-template-columns:1fr}
+  .pk img{min-height:0;aspect-ratio:16/10}
+  .pk-why{columns:1}
+  .wall{columns:2}
+  .reels,.reels[data-n]{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .reels::-webkit-scrollbar{display:none}
+  .vc{scroll-snap-align:start}
+  .ways a{grid-template-columns:1fr auto}
+  .ways span{grid-column:1/-1;margin-bottom:-.7rem}
+  .bar{display:grid}
+  .hero .wrap{padding-bottom:80px}
+}
+
+/* motion layer */
+.anim .rv{opacity:0;transform:translateY(26px)}
+.anim .rv.is-in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.anim .hero h1 .ln>span{transform:translateY(105%)}
+.anim .hero .pre,.anim .hero .post,.anim .hero .sub,.anim .hero .cta,.anim .hero .facts{opacity:0}
+.anim.go .hero h1 .ln>span{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1) .15s}
+.anim.go .hero h1 .ln+.ln>span{transition-delay:.3s}
+.anim.go .hero .pre{opacity:1;transition:opacity .7s}
+.anim.go .hero .post{opacity:1;transition:opacity .5s .8s}
+.anim.go .hero .sub,.anim.go .hero .cta,.anim.go .hero .facts{opacity:1;transition:opacity .8s 1.05s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero picture img{animation:none}
+  .anim .rv,.anim .hero h1 .ln>span,.anim .hero .pre,.anim .hero .post,.anim .hero .sub,.anim .hero .cta,.anim .hero .facts{opacity:1;transform:none;transition:none}
+  .btn,.ways a{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Onboard Panglao</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#videos">Videos</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#packages">Packages</a>
+      <a href="#tours">Tours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <picture>
+    <source media="(max-width:699px)" srcset="img/hero-m.webp" width="900" height="1434">
+    <img src="img/hero.webp" width="1911" height="823" alt="The woven heart landmark on the white beach in front of Onboard Panglao, with turquoise sea behind it" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <span class="script pre">Your perfect</span>
+    <h1><span class="ln"><span>Beach</span></span><span class="ln"><span>Escape</span></span></h1>
+    <span class="script post">awaits you!</span>
+    <p class="sub">Affordable, hassle-free beachfront resort in Panglao, Bohol. Rooms, restaurant, island hopping and countryside tour packages.</p>
+    <div class="cta">
+      <a class="btn" href="https://m.me/100028289168564">Book via Messenger</a>
+      <a class="btn ghost" href="#videos">Watch the resort</a>
+    </div>
+    <ul class="facts">
+      <li><b>Front beach</b>steps from your room</li>
+      <li><b>Bar &amp; restaurant</b>Asian and Western</li>
+      <li><b>From ₱1,485</b>rooms for every budget</li>
+      <li><b>Bohol tours</b>island and countryside</li>
+    </ul>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44c120-32 240-32 360 0s240 32 360 0 240-32 360 0 240 32 360 0v36H0z"/></svg>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">A beachfront escape made for real relaxation.</h2>
+      <p class="lede rv">Are you planning to spend your holiday soaking up the sun, doing nothing, and enjoying a little freedom for a change? Discover the unique setting of Onboard Panglao Beach Resort.</p>
+      <ul class="ticks rv">
+        <li>A tranquil haven for total relaxation</li>
+        <li>A romantic escape for honeymooners</li>
+        <li>A paradise for scuba divers, snorkelers and anglers</li>
+        <li>A safe, fun environment for children and non-swimmers</li>
+        <li>Fascinating natural surroundings offering more than just sunshine</li>
+        <li>Rich in culture and interest for both foreign and local tourists</li>
+        <li>An ideal spot for adventure, leisure, pleasure and fun</li>
+      </ul>
+      <dl class="amen rv">
+        <div><dt>Restaurant</dt><dd>Serving a delicious blend of Asian and Western cuisine.</dd></div>
+        <div><dt>Entertainment</dt><dd>Relax with TV or sing your heart out with karaoke.</dd></div>
+        <div><dt>Accommodations</dt><dd>Comfortably furnished rooms designed with extra conveniences to make your family's stay restful and enjoyable.</dd></div>
+      </dl>
+    </div>
+    <div class="duo rv">
+      <img src="img/p01.webp" width="1000" height="1000" loading="lazy" alt="The wooden tiki gate and bamboo house at the entrance to Onboard Panglao">
+      <img src="img/p36.webp" width="1100" height="825" loading="lazy" alt="Guests taking a selfie on the beach in front of the resort">
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="videos">
+  <div class="wrap">
+    <div class="vid-head">
+      <h2 class="rv">Watch Onboard.</h2>
+      <span class="script rv">see it before you book</span>
+    </div>
+    <div class="reels rv" id="reels" data-n="4"></div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <h2 class="rv">Find your perfect stay.</h2>
+    <p class="lede rv">Comfortable rooms for every budget, front beach access included. Rooms offer the extra conveniences that make you and your family's stay more enjoyable and restful.</p>
+    <div class="rooms-grid">
+      <article class="room rv">
+        <div class="room-ph" data-photos="img/p07.webp,img/p08.webp"><img src="img/p07.webp" width="900" height="675" loading="lazy" alt="Barkadas Room"><button class="ph-nav prev" type="button" aria-label="Previous photo of Barkadas Room">&lsaquo;</button><button class="ph-nav next" type="button" aria-label="Next photo of Barkadas Room">&rsaquo;</button><span class="ph-count">1 / 2</span></div>
+        <div><h3>Barkadas Room</h3><p class="specs">Capacity of 12 pax, split-type aircon</p><ul class="tags"><li>Minimum of 6 pax</li><li>No breakfast</li></ul></div>
+        <p class="price"><b>₱7,200</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph" data-photos="img/p10.webp,img/p11.webp"><img src="img/p10.webp" width="900" height="675" loading="lazy" alt="King Room"><button class="ph-nav prev" type="button" aria-label="Previous photo of King Room">&lsaquo;</button><button class="ph-nav next" type="button" aria-label="Next photo of King Room">&rsaquo;</button><span class="ph-count">1 / 2</span></div>
+        <div><h3>King Room</h3><p class="specs">Capacity of 3, aircon, hot &amp; cold shower</p><ul class="tags"><li>3 pax</li><li class="yes">Free breakfast</li></ul></div>
+        <p class="price"><b>₱3,745</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph"><img src="img/p12.webp" width="900" height="754" loading="lazy" alt="Queen Room"></div>
+        <div><h3>Queen Room</h3><p class="specs">Capacity of 3 pax, aircon, hot &amp; cold shower</p><ul class="tags"><li>2 pax</li><li class="yes">Free breakfast</li></ul></div>
+        <p class="price"><b>₱2,495</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph" data-photos="img/p14.webp,img/p15.webp,img/p16.webp"><img src="img/p14.webp" width="900" height="506" loading="lazy" alt="Family Room 7"><button class="ph-nav prev" type="button" aria-label="Previous photo of Family Room 7">&lsaquo;</button><button class="ph-nav next" type="button" aria-label="Next photo of Family Room 7">&rsaquo;</button><span class="ph-count">1 / 3</span></div>
+        <div><h3>Family Room 7</h3><p class="specs">Capacity of 6 pax, aircon, hot &amp; cold shower</p><ul class="tags"><li>6 pax</li><li class="yes">Free breakfast</li></ul></div>
+        <p class="price"><b>₱7,200</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph" data-photos="img/p20.webp,img/p17.webp,img/p18.webp,img/p19.webp"><img src="img/p20.webp" width="900" height="675" loading="lazy" alt="Kubo Fan Room"><button class="ph-nav prev" type="button" aria-label="Previous photo of Kubo Fan Room">&lsaquo;</button><button class="ph-nav next" type="button" aria-label="Next photo of Kubo Fan Room">&rsaquo;</button><span class="ph-count">1 / 4</span></div>
+        <div><h3>Kubo Fan Room</h3><p class="specs">Capacity of 3 pax, electric fan</p><ul class="tags"><li>2 pax</li><li>No breakfast</li></ul></div>
+        <p class="price"><b>₱1,485</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph"><img src="img/p21.webp" width="900" height="675" loading="lazy" alt="Economy Attic Twin Room"></div>
+        <div><h3>Economy Attic Twin Room</h3><p class="specs">Aircon, hot &amp; cold shower</p><ul class="tags"><li>2 pax</li><li>No breakfast</li></ul></div>
+        <p class="price"><b>₱2,145</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph" data-photos="img/p22.webp,img/p23.webp"><img src="img/p22.webp" width="900" height="506" loading="lazy" alt="Quadruple Room"><button class="ph-nav prev" type="button" aria-label="Previous photo of Quadruple Room">&lsaquo;</button><button class="ph-nav next" type="button" aria-label="Next photo of Quadruple Room">&rsaquo;</button><span class="ph-count">1 / 2</span></div>
+        <div><h3>Quadruple Room</h3><p class="specs">Capacity of 4 pax, mini ref, aircon, hot &amp; cold shower</p><ul class="tags"><li>4 pax</li><li>Without breakfast</li></ul></div>
+        <p class="price"><b>₱3,720</b>per night</p>
+      </article>
+      <article class="room rv">
+        <div class="room-ph"><img src="img/p13.webp" width="900" height="754" loading="lazy" alt="Family Room 8"></div>
+        <div><h3>Family Room 8</h3><p class="specs">Capacity of 5 pax</p><ul class="tags"><li>5 pax</li><li class="yes">Free breakfast</li></ul></div>
+        <p class="price"><b>₱5,990</b>per night</p>
+      </article>
+    </div>
+    <div class="extra rv">
+      <div>
+        <table>
+          <caption>Extra person rates</caption>
+          <thead><tr><th scope="col">Age</th><th scope="col">AC rooms</th><th scope="col">Fan room</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ages 11 and up</th><td>+₱650</td><td>+₱450</td></tr>
+            <tr><th scope="row">Ages 4 to 10</th><td>+₱500</td><td>+₱350</td></tr>
+          </tbody>
+        </table>
+        <small>Breakfast not included for additional persons.</small>
+      </div>
+      <a class="btn inkbtn" href="https://m.me/100028289168564">Book via Messenger</a>
+    </div>
+  </div>
+</section>
+
+<section class="foam" id="packages">
+  <div class="wrap">
+    <h2 class="rv">Curated to keep things easy.</h2>
+    <p class="lede rv">Special packages for groups, island hopping and the Bohol countryside. Message us and we will arrange the rest.</p>
+    <div class="pk-grid">
+      <article class="pk rv">
+        <img src="img/p03.webp" width="1100" height="1752" loading="lazy" alt="The Onboard Panglao gate opening onto the beach">
+        <div>
+          <h3>Beach Front Accommodations</h3>
+          <ul><li>Group of 12 pax: only ₱3,658 per pax</li><li>Group of 10 pax: only ₱3,820 per pax</li></ul>
+        </div>
+      </article>
+      <article class="pk rv">
+        <img src="img/p04.webp" width="720" height="480" loading="lazy" alt="Dolphins jumping in the sea off Panglao">
+        <div>
+          <h3>Panglao Island Hopping</h3>
+          <ul><li>Dolphin Watching</li><li>Balicasag Island</li><li>Virgin Island</li></ul>
+          <p>The perfect place to walk in the shallow waters and take photos.</p>
+        </div>
+      </article>
+      <article class="pk rv">
+        <img src="img/p05.webp" width="720" height="540" loading="lazy" alt="A Philippine tarsier holding a branch">
+        <div>
+          <h3>Country Side Tour</h3>
+          <ul><li>Chocolate Hills</li><li>Philippine Tarsier Sanctuary</li><li>Loboc River Cruise</li><li>Bilar Man-Made Forest</li><li>Baclayon Church</li><li>Blood Compact Shrine</li><li>Bohollywood</li></ul>
+        </div>
+      </article>
+      <article class="pk rv">
+        <img src="img/p06.webp" width="1100" height="1467" loading="lazy" alt="The Onboard Panglao team standing on the beach under the palms">
+        <div>
+          <h3>We love to serve you</h3>
+          <ul><li>Pick up back and forth (Panglao Airport / Tagbilaran Port)</li><li>Free breakfast</li><li>Free dinner</li><li>Free karaoke</li></ul>
+          <p>For further information please feel free to contact us.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark tours" id="tours">
+  <div class="wrap">
+    <h2 class="rv">Explore Bohol's countryside.</h2>
+    <p class="lede rv">Six stops that make up the classic Bohol day: hills, wildlife, river and heritage.</p>
+    <div class="cols">
+      <ol class="route rv">
+        <li>Chocolate Hills</li>
+        <li>Philippine Tarsier Sanctuary</li>
+        <li>Loboc River Cruise</li>
+        <li>Bilar Man-Made Forest</li>
+        <li>Baclayon Church</li>
+        <li>Blood Compact Shrine</li>
+      </ol>
+      <div class="shot rv"><img src="img/p28.webp" width="1100" height="825" loading="lazy" alt="A tour group gathered under the Onboard Panglao gate before heading out"></div>
+    </div>
+    <div class="water">
+      <div class="trio rv">
+        <img src="img/p31.webp" width="1100" height="1100" loading="lazy" alt="Two guests high-fiving on an outrigger boat in clear blue water">
+        <img src="img/p32.webp" width="1100" height="1100" loading="lazy" alt="A sea turtle swimming over the reef">
+        <img src="img/p38.webp" width="1100" height="2441" loading="lazy" alt="A starfish on the sandy sea floor in shallow water">
+      </div>
+      <div class="rv">
+        <h3>Private Panglao island hopping.</h3>
+        <p class="lede">Dolphin Watching, Balicasag Island and Virgin Island: the perfect spot to walk in shallow waters and take stunning photos.</p>
+        <div class="tip"><b>Traveler tip</b>Book a private boat or car if you need to be back by a specific time. Shared boats travel as one group, so everyone waits for the slowest passengers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moments">
+  <div class="wrap">
+    <h2 class="rv">Moments worth remembering.</h2>
+    <p class="lede rv">Small, warm scenes from around the resort, the kind guests keep going home with.</p>
+    <div class="wall rv">
+      <img src="img/p25.webp" width="900" height="1200" loading="lazy" alt="The resort team posing under the gate">
+      <img src="img/p33.webp" width="900" height="675" loading="lazy" alt="Guests at dinner in the open-air restaurant at night">
+      <img src="img/p46.webp" width="900" height="1200" loading="lazy" alt="Guests having lunch beside the woven heart landmark">
+      <img src="img/p35.webp" width="640" height="480" loading="lazy" alt="A boodle feast laid out on a table overlooking the sea">
+      <img src="img/p42.webp" width="900" height="1200" loading="lazy" alt="A family under the Onboard Panglao gate">
+      <img src="img/p47.webp" width="900" height="506" loading="lazy" alt="The gate and bamboo house from the garden">
+      <img src="img/p26.webp" width="900" height="1200" loading="lazy" alt="A long table of guests sharing a meal in the restaurant">
+      <img src="img/p30.webp" width="900" height="900" loading="lazy" alt="Palm shadows on white sand at the water&#x27;s edge">
+      <img src="img/p48.webp" width="900" height="1200" loading="lazy" alt="A big group around a buffet table on the lawn">
+      <img src="img/p41.webp" width="900" height="900" loading="lazy" alt="The gate and restaurant lit up at night">
+      <img src="img/p50.webp" width="900" height="1200" loading="lazy" alt="A group of guests in front of the gate">
+      <img src="img/p29.webp" width="900" height="900" loading="lazy" alt="Guests giving a thumbs up at the entrance">
+      <img src="img/p40.webp" width="900" height="1200" loading="lazy" alt="Two guests under the gate at dusk">
+      <img src="img/p37.webp" width="900" height="1997" loading="lazy" alt="The resort dog sitting in front of the heart landmark">
+      <img src="img/p43.webp" width="900" height="1200" loading="lazy" alt="Guests around a boodle table under the gate">
+      <img src="img/p34.webp" width="480" height="976" loading="lazy" alt="The heart landmark seen through a bamboo window">
+    </div>
+  </div>
+</section>
+
+<section class="foam" id="reviews">
+  <div class="wrap">
+    <h2 class="rv">Kwento ng mga bisita.</h2>
+    <div class="rev">
+      <blockquote class="rv">
+        <p>"The place is a real paradise. Staying 2 weeks wasn't enough for me. The blue water in front of the resort, the reef and the amazing and hospitable atmosphere are amazing. Best place to see thousand of starfishes. Relaxing, swimming, snorkeling or just enjoying the evening with friends. Best place in Bohol."</p>
+        <footer>Desislava Stoycheva<span>Germany</span></footer>
+      </blockquote>
+      <blockquote class="rv">
+        <p>"The place is so beautiful, best if you need to relax. So worth it. The beach is just a few steps from the rooms. The place is so clean, also the beach. Nice view for snorkeling. Staffs are accommodating. Best experience so far in Bohol."</p>
+        <footer>Lanilyn Trinidad<span>Manila, Philippines</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="dark story" id="story">
+  <div>
+    <h2 class="rv">Rooted in Panglao, built for connection.</h2>
+    <p class="rv">Onboard began as a home welcoming friends of friends: travelers who wanted the beach without the buffet queues. Years later, that spirit hasn't changed. Every stay still feels a little like being invited over: shared meals, familiar faces at the bar, and hosts who genuinely want to know how your day went.</p>
+    <p class="rv">That's the Filipino hospitality we grew up with, and it's the one thing we refuse to compromise on.</p>
+  </div>
+  <img src="img/p39.webp" width="1100" height="825" loading="lazy" alt="Guests sharing dinner at a long table at the resort at night">
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="script rv">see you at the gate</span>
+      <h2 class="rv">Ready to book your getaway?</h2>
+      <p class="lede rv">Message us for more info. We're happy to help plan your perfect Bohol trip.</p>
+      <p class="addr rv"><b>Sitio Daorong, Danao, Panglao, Bohol</b><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Onboard+Panglao+Beach+Resort+Danao+Panglao+Bohol">Open in Google Maps</a></p>
+    </div>
+    <div class="ways rv">
+      <a href="https://m.me/100028289168564"><span>Messenger</span><b>Chat with us instantly</b><i aria-hidden="true">&rarr;</i></a>
+      <a href="https://wa.me/639922160080"><span>WhatsApp</span><b>+63 992 216 0080</b><i aria-hidden="true">&rarr;</i></a>
+      <a href="tel:+639922160080"><span>Call / Text</span><b>+63 992 216 0080</b><i aria-hidden="true">&rarr;</i></a>
+      <a href="tel:+639959401799"><span>Company line</span><b>+63 995 940 1799</b><i aria-hidden="true">&rarr;</i></a>
+      <a href="mailto:onboardpanglaobeachresort@gmail.com"><span>Email</span><b class="sm">onboardpanglaobeachresort@gmail.com</b><i aria-hidden="true">&rarr;</i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top">Onboard Panglao</a>
+      <p>Your affordable, hassle-free beachfront escape: front beach, bar &amp; restaurant, rooms, and Bohol tours.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#about">About</a><a href="#videos">Videos</a><a href="#rooms">Rooms</a><a href="#packages">Packages</a><a href="#tours">Tours</a><a href="#contact">Contact</a><a href="/admin">Admin</a>
+    </nav>
+    <small>&copy; 2026 Onboard Panglao Beach Resort. All rights reserved.</small>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="https://m.me/100028289168564">Book via Messenger</a>
+  <a href="tel:+639922160080">Call us</a>
+</div>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  // menu
+  var mb=d.querySelector('.menu-btn'),nav=d.getElementById('nav');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+  // room photo browsing
+  d.querySelectorAll('.room-ph[data-photos]').forEach(function(box){
+    var list=box.dataset.photos.split(','),i=0,img=box.querySelector('img'),cnt=box.querySelector('.ph-count');
+    function show(n){i=(n+list.length)%list.length;img.src=list[i];cnt.textContent=(i+1)+' / '+list.length}
+    box.querySelector('.prev').addEventListener('click',function(){show(i-1)});
+    box.querySelector('.next').addEventListener('click',function(){show(i+1)});
+  });
+  // motion
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function start(){root.classList.add('go')}
+  if(d.visibilityState==='visible')requestAnimationFrame(start);else d.addEventListener('visibilitychange',function f(){if(d.visibilityState==='visible'){d.removeEventListener('visibilitychange',f);start()}});
+  var rv=d.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('is-in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});rv.forEach(function(e){io.observe(e)})}
+  window.__ready=true;
+})();
+</script>
+<script type="module" src="/src/reels.ts"></script>
+</body>
 </html>

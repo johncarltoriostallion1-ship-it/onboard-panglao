@@ -1,1 +1,11 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/img/:file", "destination": "https://azrmegimaqjzyoraotpg.supabase.co/storage/v1/object/public/media/legacy/:file" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/(.*)", "destination": "/admin.html" }
+  ],
+  "headers": [
+    { "source": "/videos/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}

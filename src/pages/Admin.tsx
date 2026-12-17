@@ -99,12 +99,6 @@ const HERO_FIELDS: Field[] = [
 type Tab = "REELS" | "PHOTOS" | "ROOMS" | "PACKAGES" | "GALLERY" | "REVIEWS" | "CONTACT";
 const TABS: { id: Tab; label: string; keys: (keyof SiteData)[] }[] = [
   { id: "REELS", label: "Videos", keys: ["REELS"] },
-  { id: "PHOTOS", label: "Photos & headline", keys: ["PHOTOS", "HERO"] },
-  { id: "ROOMS", label: "Rooms & rates", keys: ["ROOMS", "EXTRA_RATES"] },
-  { id: "PACKAGES", label: "Packages", keys: ["PACKAGES"] },
-  { id: "GALLERY", label: "Gallery", keys: ["GALLERY"] },
-  { id: "REVIEWS", label: "Reviews", keys: ["REVIEWS"] },
-  { id: "CONTACT", label: "Contact", keys: ["CONTACT"] },
 ];
 
 /* ================= ADMIN ROOT ================= */
