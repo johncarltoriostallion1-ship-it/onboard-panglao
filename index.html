@@ -180,6 +180,31 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 .rev footer{margin-top:1.1rem;font-stretch:80%;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .rev footer span{display:block;font-weight:500;color:var(--muted);font-size:.88rem}
 
+.rev-head{display:flex;justify-content:space-between;align-items:end;gap:1.4rem;flex-wrap:wrap}
+.rev .stars{display:block;color:var(--sun);letter-spacing:.12em;font-size:1rem;margin-bottom:.5rem}
+.rev .rphoto{margin-top:1rem;width:120px;aspect-ratio:1;object-fit:cover}
+.leave{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.6rem,5vw,4.5rem);background:var(--paper);padding:clamp(1.4rem,3.5vw,3rem);border-top:4px solid var(--sun);scroll-margin-top:24px}
+.leave .script{font-size:clamp(1.4rem,2.4vw,2rem);color:var(--sea)}
+.leave h3{font-size:clamp(2rem,4vw,3.2rem);margin-top:.2rem}
+.leave-intro p{margin-top:1rem;color:var(--muted);max-width:38ch}
+.rform{display:grid;gap:1rem}
+.rform .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.rform label{display:grid;gap:.35rem;font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
+.rform input,.rform textarea{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400;font-stretch:100%;color:var(--ink);background:#fff;border:1.5px solid var(--line);padding:.8rem .9rem;border-radius:0;width:100%;transition:border-color .2s}
+.rform input:focus,.rform textarea:focus{outline:0;border-color:var(--sea)}
+.rform textarea{resize:vertical;min-height:130px}
+.rform .file input{padding:.6rem;background:var(--foam);border-style:dashed}
+.stars-in{border:0;margin:0;padding:0}
+.stars-in legend{font-stretch:80%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;padding:0;margin-bottom:.2rem}
+.stars-in button{background:none;border:0;padding:.1rem .15rem;font-size:2rem;line-height:1;color:#c9d9d7;cursor:pointer;transition:color .15s,transform .15s}
+.stars-in button.on{color:var(--sun)}
+.stars-in button:hover{transform:scale(1.12)}
+.rmsg{min-height:1.2em;color:#b4261b;font-size:.95rem}
+.rform .btn{justify-self:start}
+.rform .btn[disabled]{opacity:.6;cursor:wait}
+.rdone{align-self:center;background:var(--foam);border-left:4px solid var(--sea);padding:1.2rem 1.4rem;font-size:1.1rem}
+.rdone b{display:block;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:1.6rem}
+
 /* story */
 .story{padding:0;display:grid;grid-template-columns:1fr 1fr}
 .story>div{padding:var(--gap) var(--pad) var(--gap) max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)))}
@@ -224,6 +249,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   .story>div{padding-inline:var(--pad)}
   .extra{grid-template-columns:1fr}
   .reels{grid-template-columns:1fr}
+  .leave{grid-template-columns:1fr}
   .feat .vc-media{aspect-ratio:4/5;height:auto}
   .vline{grid-auto-rows:auto}
   .vline .th{height:96px;min-height:0}
@@ -247,6 +273,8 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   .wall{columns:2}
   .vc-play{width:68px;height:68px}
   .vline .th{height:84px}
+  .rform .two{grid-template-columns:1fr}
+  .rev-head .btn{width:100%}
   .ways a{grid-template-columns:1fr auto}
   .ways span{grid-column:1/-1;margin-bottom:-.7rem}
   .bar{display:grid}
@@ -284,6 +312,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
       <a href="#rooms">Rooms</a>
       <a href="#packages">Packages</a>
       <a href="#tours">Tours</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -510,8 +539,11 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 
 <section class="foam" id="reviews">
   <div class="wrap">
-    <h2 class="rv">Kwento ng mga bisita.</h2>
-    <div class="rev">
+    <div class="rev-head">
+      <h2 class="rv">Kwento ng mga bisita.</h2>
+      <a class="btn inkbtn rv" href="#leave-review">Write a review</a>
+    </div>
+    <div class="rev" id="rev-list">
       <blockquote class="rv">
         <p>"The place is a real paradise. Staying 2 weeks wasn't enough for me. The blue water in front of the resort, the reef and the amazing and hospitable atmosphere are amazing. Best place to see thousand of starfishes. Relaxing, swimming, snorkeling or just enjoying the evening with friends. Best place in Bohol."</p>
         <footer>Desislava Stoycheva<span>Germany</span></footer>
@@ -520,6 +552,30 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
         <p>"The place is so beautiful, best if you need to relax. So worth it. The beach is just a few steps from the rooms. The place is so clean, also the beach. Nice view for snorkeling. Staffs are accommodating. Best experience so far in Bohol."</p>
         <footer>Lanilyn Trinidad<span>Manila, Philippines</span></footer>
       </blockquote>
+    </div>
+
+    <div class="leave rv" id="leave-review">
+      <div class="leave-intro">
+        <span class="script">stayed with us?</span>
+        <h3>Share your story.</h3>
+        <p>Free, no login needed. Your review helps other travelers, and it appears here once the resort approves it.</p>
+      </div>
+      <form class="rform" id="rform" novalidate>
+        <div class="two">
+          <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Where are you from?<input name="from" maxlength="80" placeholder="e.g. Cebu, Philippines"></label>
+        </div>
+        <fieldset class="stars-in"><legend>Your rating</legend>
+          <div role="radiogroup" aria-label="Rating">
+            <button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+          </div>
+        </fieldset>
+        <label>Your review<textarea name="review" rows="5" required maxlength="2000" placeholder="How was your stay?"></textarea></label>
+        <label class="file">Add a photo (optional)<input type="file" name="photo" accept="image/*"></label>
+        <p class="rmsg" id="rmsg" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Post my review</button>
+      </form>
+      <div class="rdone" id="rdone" hidden><b>Salamat!</b> Your review was sent. It will appear here once approved.</div>
     </div>
   </div>
 </section>
@@ -559,7 +615,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
       <p>Your affordable, hassle-free beachfront escape: front beach, bar &amp; restaurant, rooms, and Bohol tours.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="#about">About</a><a href="#videos">Videos</a><a href="#rooms">Rooms</a><a href="#packages">Packages</a><a href="#tours">Tours</a><a href="#contact">Contact</a><a href="/admin">Admin</a>
+      <a href="#about">About</a><a href="#videos">Videos</a><a href="#rooms">Rooms</a><a href="#packages">Packages</a><a href="#tours">Tours</a><a href="#reviews">Reviews</a><a href="#leave-review">Write a review</a><a href="#contact">Contact</a><a href="/admin">Admin</a>
     </nav>
     <small>&copy; 2026 Onboard Panglao Beach Resort. All rights reserved.</small>
   </div>
@@ -595,5 +651,6 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 })();
 </script>
 <script type="module" src="/src/reels.ts"></script>
+<script type="module" src="/src/reviews.ts"></script>
 </body>
 </html>

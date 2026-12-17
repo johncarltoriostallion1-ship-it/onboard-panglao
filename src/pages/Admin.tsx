@@ -64,6 +64,7 @@ const SCHEMAS: Record<string, { title: string; item: string; fields: Field[]; bl
     fields: [
       { k: "name", label: "Guest name", type: "text" },
       { k: "from", label: "Where from", type: "text" },
+      { k: "rating", label: "Stars (1–5, empty = none)", type: "number" },
       { k: "text", label: "Review", type: "textarea", wide: true },
       { k: "photo", label: "Photo (optional)", type: "image" },
     ],
@@ -99,6 +100,7 @@ const HERO_FIELDS: Field[] = [
 type Tab = "REELS" | "PHOTOS" | "ROOMS" | "PACKAGES" | "GALLERY" | "REVIEWS" | "CONTACT";
 const TABS: { id: Tab; label: string; keys: (keyof SiteData)[] }[] = [
   { id: "REELS", label: "Videos", keys: ["REELS"] },
+  { id: "REVIEWS", label: "Reviews", keys: ["REVIEWS"] },
 ];
 
 /* ================= ADMIN ROOT ================= */
@@ -275,7 +277,7 @@ function Dashboard({ email }: { email: string }) {
                 <Submissions
                   items={pending}
                   onApprove={async (r) => {
-                    const next = [{ name: r.name, from: r.location || "", text: r.text, ...(r.photo ? { photo: r.photo } : {}) }, ...draft.REVIEWS];
+                    const next = [{ name: r.name, from: r.location || "", rating: r.rating, text: r.text, ...(r.photo ? { photo: r.photo } : {}) }, ...draft.REVIEWS];
                     const { error } = await supabase.from("content").upsert({ key: KEYS.REVIEWS, value: next, updated_at: new Date().toISOString() });
                     if (error) return flash("Approve failed: " + error.message, false);
                     await supabase.from("review_submissions").delete().eq("id", r.id);

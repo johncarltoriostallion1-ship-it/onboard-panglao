@@ -189,14 +189,10 @@ export const GALLERY: { src: string; alt: string }[] = [
 ];
 
 // Live site "Kwento ng mga bisita" — all 6 reviews as shown there
-export const REVIEWS: { name: string; from: string; text: string; photo?: string }[] = [
-  { name: "Desislava Stoycheva", from: "Germany", text: "The place is a real paradise. Staying 2 weeks wasn't enough for me. The blue water in front of the resort, the reef and the amazing and hospitable atmosphere are amazing. Best place to see thousand of starfishes. Relaxing, swimming, snorkeling or just enjoying the evening with friends. Best place in Bohol.", photo: media("Screenshot_20260817_110740_Instagram-d5b01d46-45e5-4ac6-968b-4e3457eaae5c.jpg") },
-  { name: "Pranab", from: "Pranab", text: "Your resort in Panglao, Bohol could benefit from an online booking system. We can help Onboard Panglao Beach Resort implement a seamless booking experience to attract more guests. Happy to share a cou…" },
-  { name: "Lanilyn Trinidad", from: "Manila, Philippines", text: "The place is so beautiful, best if you need to relax. so worth it. the beach is just a few steps from the rooms. the place is so clean also the beach. nice view for snorkeling. staffs are accommodating best experience so far in Bohol." },
-  { name: "Maria Santos", from: "Cebu, Philippines", text: "Ang ganda ng beachfront at napaka-welcoming ng staff! Sulit na sulit ang stay namin. Babalik kami for sure." },
-  { name: "James Whitfield", from: "Sydney, Australia", text: "A hidden gem in Panglao. Woke up to the ocean every morning, the countryside tour was unforgettable. Highly recommended!" },
-  { name: "Aiko Tanaka", from: "Osaka, Japan", text: "So peaceful and clean. The family-style hospitality made us feel at home. Thank you Onboard Panglao!" },
-];
+export const REVIEWS: { name: string; from: string; text: string; photo?: string; rating?: number }[] = [
+  { name: "Desislava Stoycheva", from: "Germany", text: "The place is a real paradise. Staying 2 weeks wasn't enough for me. The blue water in front of the resort, the reef and the amazing and hospitable atmosphere are amazing. Best place to see thousand of starfishes. Relaxing, swimming, snorkeling or just enjoying the evening with friends. Best place in Bohol." },
+  { name: "Lanilyn Trinidad", from: "Manila, Philippines", text: "The place is so beautiful, best if you need to relax. So worth it. The beach is just a few steps from the rooms. The place is so clean, also the beach. Nice view for snorkeling. Staffs are accommodating. Best experience so far in Bohol." },
+]
 
 // Reels — placeholder clips made from resort photos. To use a real video: put the .mp4 in /public/videos
 // and point src at it (poster = cover image shown while loading).
