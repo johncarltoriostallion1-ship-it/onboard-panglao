@@ -13,7 +13,8 @@ const SCHEMAS: Record<string, { title: string; item: string; fields: Field[]; bl
   REELS: {
     title: "Videos (Resort reels)", item: "video",
     fields: [
-      { k: "src", label: "Video", type: "video" },
+      { k: "src", label: "Video file (max 50 MB)", type: "video" },
+      { k: "youtube", label: "OR YouTube link — for long or big videos (no size limit). If filled, this is used instead of the file.", type: "text", wide: true },
       { k: "kicker", label: "Small label", type: "text" },
       { k: "title", label: "Title", type: "text" },
       { k: "place", label: "Location", type: "text" },
@@ -381,6 +382,8 @@ function ListEditor({ schema, value, onChange, folder }: { schema: (typeof SCHEM
 
 function Thumb({ x }: { x: any }) {
   const isVid = (u: string) => /\.(mp4|webm|mov)(\?|$)/i.test(u);
+  const yt = (String(x.youtube || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
+  if (yt) return <span className="adm-thumb"><img src={`https://i.ytimg.com/vi/${yt}/default.jpg`} alt="" /></span>;
   if (x.src && isVid(String(x.src))) return <span className="adm-thumb"><video src={x.src + "#t=0.5"} muted playsInline preload="metadata" /></span>;
   const img = x.photo || (x.photos && x.photos[0]) || x.src || "";
   return <span className="adm-thumb">{img ? <img src={img} alt="" /> : x.src === "" ? <Video size={18} /> : <ImageIcon size={18} />}</span>;
