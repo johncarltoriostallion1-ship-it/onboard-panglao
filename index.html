@@ -94,7 +94,10 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 .reels[data-n="1"]{grid-template-columns:minmax(0,640px)}
 .feat .vc-media{position:relative;aspect-ratio:1/1;height:100%;overflow:hidden;background:#041d22;cursor:pointer;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .2s}
 .feat .vc-media.playing{outline-color:var(--sun)}
-.feat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc-stage{position:absolute;inset:0}
+.feat video,.feat .vc-stage img,.feat iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.feat .vc-media.yt.playing{cursor:default}
+.feat .vc-media.yt.playing .vc-play,.feat .vc-media.yt.playing .vc-meta{display:none}
 .feat .vc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,29,34,.9) 0%,rgba(4,29,34,.35) 30%,rgba(4,29,34,0) 52%);pointer-events:none;transition:opacity .3s}
 .feat .vc-media.playing::after{opacity:0}
 .vc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:rgba(8,49,58,.72);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .25s;z-index:2}
@@ -113,7 +116,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 .vline button:hover{background:rgba(255,255,255,.12)}
 .vline button[aria-pressed="true"]{border-color:var(--sun);background:rgba(240,180,41,.12)}
 .vline .th{position:relative;height:100%;min-height:84px;aspect-ratio:3/4;overflow:hidden;background:#041d22}
-.vline .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vline .th video,.vline .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .vline .th::after{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;border-left:15px solid #fff;border-block:9px solid transparent;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
 .vline button[aria-pressed="true"] .th::after{border:0;width:12px;height:16px;margin:-8px 0 0 -6px;border-inline:4px solid var(--sun)}
 .vline b{display:block;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.15;margin-top:.15rem}
