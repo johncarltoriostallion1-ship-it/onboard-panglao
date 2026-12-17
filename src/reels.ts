@@ -14,6 +14,7 @@ const DEFAULT_REELS: Reel[] = [
   { kicker: "Resort reel", title: "Resort & reef", place: "Onboard Panglao, Bohol", src: "/videos/resort-life.mp4" },
   { kicker: "Resort reel", title: "Bar & Restaurant", place: "Onboard Panglao, Bohol", src: "/videos/bar-restaurant.mp4" },
   { kicker: "Tour reel", title: "Country Side Tour", place: "Chocolate Hills, Bohol", src: "/videos/countryside.mp4" },
+  { kicker: "Resort reel", title: "Food & dining", place: "Onboard Panglao, Bohol", src: "/videos/food.mp4" },
 ];
 
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z"/></svg>';
@@ -33,7 +34,7 @@ function render(reels: Reel[]) {
   current = sig;
   const section = document.getElementById("videos");
   if (section) section.hidden = list.length === 0;
-  box.dataset.n = String(Math.min(list.length, 4));
+  box.dataset.n = String(Math.min(list.length, 5));
   box.innerHTML = list.map((r, i) => `
     <article class="vc">
       <div class="vc-media" data-i="${i}">

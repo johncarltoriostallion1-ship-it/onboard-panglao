@@ -93,6 +93,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
 .reels[data-n="1"]{grid-template-columns:minmax(0,420px)}
 .reels[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .reels[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reels[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vc-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#041d22;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
 .vc-media.playing{border-color:var(--sun)}
 .vc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -210,7 +211,8 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
   .wall{columns:3}
   .story>div{padding-inline:var(--pad)}
   .extra{grid-template-columns:1fr}
-  .reels,.reels[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels[data-n="3"],.reels[data-n="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:699px){
   .hero::after{background:linear-gradient(0deg,rgba(6,38,46,.95) 0%,rgba(6,38,46,.82) 38%,rgba(6,38,46,.3) 58%,rgba(6,38,46,0) 72%),linear-gradient(180deg,rgba(6,38,46,.55) 0%,rgba(6,38,46,0) 18%)}
@@ -332,7 +334,7 @@ h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
       <h2 class="rv">Watch Onboard.</h2>
       <span class="script rv">see it before you book</span>
     </div>
-    <div class="reels rv" id="reels" data-n="4"></div>
+    <div class="reels rv" id="reels" data-n="5"></div>
   </div>
 </section>
 
