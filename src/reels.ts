@@ -23,9 +23,11 @@ const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><
 const esc = (s = "") => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const box = document.getElementById("reels") as HTMLElement | null;
-let io: IntersectionObserver | null = null;
 let current = "";
+let io: IntersectionObserver | null = null;
 
+/* Layout: one big "featured" player + the rest lined up in a column beside it.
+   Tapping an item in the line moves it into the big player and plays it with sound. */
 function render(reels: Reel[]) {
   if (!box) return;
   const list = reels.filter((r) => r && r.src);
@@ -34,35 +36,56 @@ function render(reels: Reel[]) {
   current = sig;
   const section = document.getElementById("videos");
   if (section) section.hidden = list.length === 0;
-  box.dataset.n = String(Math.min(list.length, 5));
-  box.style.setProperty("--cols", String(list.length >= 5 ? 4 : Math.max(1, list.length)));
-  box.innerHTML = list.map((r, i) => `
-    <article class="vc">
-      <div class="vc-media" data-i="${i}">
-        <video src="${esc(r.src)}#t=0.1" playsinline loop preload="metadata" aria-label="${esc(r.title)}"></video>
-        <button class="vc-play" type="button" aria-label="Play ${esc(r.title)}">${PLAY}</button>
-        <div class="vc-meta">${r.kicker ? `<small>${esc(r.kicker)}</small>` : ""}${r.title ? `<b>${esc(r.title)}</b>` : ""}${r.place ? `<span>${esc(r.place)}</span>` : ""}</div>
-      </div>
-    </article>`).join("");
+  if (!list.length) { box.innerHTML = ""; return; }
+  box.dataset.n = String(list.length);
 
-  const vids = [...box.querySelectorAll("video")];
+  const meta = (r: Reel) => `${r.kicker ? `<small>${esc(r.kicker)}</small>` : ""}${r.title ? `<b>${esc(r.title)}</b>` : ""}${r.place ? `<span>${esc(r.place)}</span>` : ""}`;
+  box.innerHTML = `
+    <div class="feat">
+      <div class="vc-media">
+        <video playsinline preload="metadata"></video>
+        <button class="vc-play" type="button">${PLAY}</button>
+        <div class="vc-meta"></div>
+      </div>
+    </div>
+    ${list.length > 1 ? `<ol class="vline">${list.map((r, i) => `
+      <li><button type="button" data-i="${i}" aria-pressed="false">
+        <span class="th"><video src="${esc(r.src)}#t=0.1" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></span>
+        <span class="tx">${meta(r)}</span>
+      </button></li>`).join("")}</ol>` : ""}`;
+
+  const media = box.querySelector(".feat .vc-media") as HTMLElement;
+  const v = media.querySelector("video") as HTMLVideoElement;
+  const btn = media.querySelector(".vc-play") as HTMLElement;
+  const metaBox = media.querySelector(".vc-meta") as HTMLElement;
+  const items = [...box.querySelectorAll<HTMLButtonElement>(".vline button")];
+
+  const select = (i: number, play: boolean) => {
+    const r = list[i];
+    v.pause();
+    v.src = r.src + (play ? "" : "#t=0.1");
+    v.setAttribute("aria-label", r.title || "Resort video");
+    metaBox.innerHTML = meta(r);
+    items.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    if (play) start();
+  };
+  const start = () => {
+    v.muted = false;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  };
+  v.addEventListener("play", () => { media.classList.add("playing"); btn.innerHTML = PAUSE; btn.setAttribute("aria-label", "Pause video"); });
+  v.addEventListener("pause", () => { media.classList.remove("playing"); btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play video"); });
+  v.addEventListener("ended", () => media.classList.remove("playing"));
+  media.addEventListener("click", () => (v.paused ? start() : v.pause()));
+  items.forEach((b) => b.addEventListener("click", () => {
+    select(Number(b.dataset.i), true);
+    if (matchMedia("(max-width:980px)").matches) media.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+
   io?.disconnect();
-  io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) (e.target as HTMLVideoElement).pause(); }), { threshold: 0.2 });
-  vids.forEach((v) => {
-    io!.observe(v);
-    const media = v.parentElement!;
-    const btn = media.querySelector(".vc-play")!;
-    const title = v.getAttribute("aria-label") || "";
-    v.addEventListener("play", () => { media.classList.add("playing"); btn.innerHTML = PAUSE; btn.setAttribute("aria-label", "Pause " + title); });
-    v.addEventListener("pause", () => { media.classList.remove("playing"); btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play " + title); });
-    media.addEventListener("click", () => {
-      if (v.paused) {
-        vids.forEach((o) => { if (o !== v) o.pause(); });
-        v.muted = false;
-        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-      } else v.pause();
-    });
-  });
+  io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) v.pause(); }), { threshold: 0.2 });
+  io.observe(v);
+  select(0, false);
 }
 
 async function load() {
