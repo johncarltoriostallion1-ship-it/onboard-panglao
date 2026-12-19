@@ -283,9 +283,8 @@ function Dashboard({ email }: { email: string }) {
 
         {tab === "REVIEWS" && (
           <>
-            {pending.length > 0 && (
-              <>
-                <h2 className="adm-sub-title first">From guests (already on the website)</h2>
+            <>
+                <h2 className="adm-sub-title first">Waiting for approval{pending.length ? ` (${pending.length})` : ""}</h2>
                 <Submissions
                   items={pending}
                   onApprove={async (r) => {
@@ -298,14 +297,13 @@ function Dashboard({ email }: { email: string }) {
                     loadPending(); flash("Approved. It's now on the website.");
                   }}
                   onDelete={async (r) => {
-                    if (!window.confirm(`Delete the review from ${r.name}? It will be removed from the website. This can't be undone.`)) return;
+                    if (!window.confirm(`Delete the review from ${r.name}? It won't be shown on the website. This can't be undone.`)) return;
                     await supabase.from("review_submissions").delete().eq("id", r.id);
                     loadPending(); flash("Review deleted.");
                   }}
                 />
-                <h2 className="adm-sub-title">Featured reviews (you added)</h2>
+                <h2 className="adm-sub-title">On the website</h2>
               </>
-            )}
             <ListEditor schema={SCHEMAS.REVIEWS} value={draft.REVIEWS} onChange={(v) => setPart("REVIEWS", v)} folder="reviews" />
           </>
         )}
@@ -563,8 +561,8 @@ function StringsInput({ label, value, onChange }: { label: string; value: string
   );
 }
 
-function Submissions({ items, onDelete }: { items: any[]; onApprove: (r: any) => void; onDelete: (r: any) => void }) {
-  if (!items.length) return <div className="adm-card adm-muted">No guest reviews yet. Reviews that guests post on the website show up here automatically. You only need to delete spam or bad ones.</div>;
+function Submissions({ items, onApprove, onDelete }: { items: any[]; onApprove: (r: any) => void; onDelete: (r: any) => void }) {
+  if (!items.length) return <div className="adm-card adm-muted">No new reviews right now. When a guest posts a review on the website, it waits here until you approve it.</div>;
   return (
     <div className="adm-list">
       {items.map((r) => (
@@ -577,6 +575,7 @@ function Submissions({ items, onDelete }: { items: any[]; onApprove: (r: any) =>
           <p>{r.text}</p>
           {r.photo && <a href={r.photo} target="_blank" rel="noreferrer"><img src={r.photo} alt="" className="adm-sub-photo" /></a>}
           <div className="adm-actions">
+            <button className="adm-btn primary" onClick={() => onApprove(r)}><Check size={15} /> Approve & show on website</button>
             <button className="adm-btn danger" onClick={() => onDelete(r)}><Trash2 size={15} /> Delete</button>
           </div>
         </div>
