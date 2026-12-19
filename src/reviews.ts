@@ -1,14 +1,14 @@
 /* Guest reviews on the main site.
-   - Guest reviews (table review_submissions) show right away, newest first. No approval step;
-     the owner can delete spam or bad ones in Admin → Reviews.
-   - Featured reviews the owner adds in the admin (content row "reviews") show after them. */
+   - The "Share your story" form sends a review to review_submissions. It waits for the owner's
+     approval in Admin → Reviews; approved reviews are moved into the content row "reviews"
+     and show here. */
 
 type Review = { name?: string; from?: string; location?: string; text?: string; rating?: number | string; created_at?: string };
 
 const SB_URL = "https://azrmegimaqjzyoraotpg.supabase.co";
 const SB_KEY = "sb_publishable_khJsQeb8V0rBuuTJEgdGEA_Y1eqT5yu";
 const H = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` };
-const CACHE = "onboard-reviews-v2";
+const CACHE = "onboard-reviews-v3";
 const FIRST = 4;
 const DEFAULT_FEATURED: Review[] = [
   { name: "Desislava Stoycheva", from: "Germany", text: "The place is a real paradise. Staying 2 weeks wasn't enough for me. The blue water in front of the resort, the reef and the amazing and hospitable atmosphere are amazing. Best place to see thousand of starfishes. Relaxing, swimming, snorkeling or just enjoying the evening with friends. Best place in Bohol." },
@@ -58,10 +58,10 @@ async function load() {
   try {
     const [a, b] = await Promise.all([
       fetch(`${SB_URL}/rest/v1/content?select=value&key=eq.reviews`, { headers: H }).then((r) => (r.ok ? r.json() : null)),
-      fetch(`${SB_URL}/rest/v1/review_submissions?select=name,location,rating,text,created_at&order=created_at.desc&limit=200`, { headers: H }).then((r) => (r.ok ? r.json() : null)),
+      Promise.resolve(null), // guest reviews show only after the owner approves them
     ]);
     if (Array.isArray(a?.[0]?.value)) featured = a[0].value;
-    if (Array.isArray(b)) guests = b;
+    guests = Array.isArray(b) ? b : [];
     try { localStorage.setItem(CACHE, JSON.stringify({ featured, guests })); } catch { /* ignore */ }
     render();
   } catch { /* keep what is shown */ }
@@ -96,11 +96,11 @@ form?.addEventListener("submit", async (e) => {
   if (text.length < 5) return say("Please write a few words about your stay.");
   try {
     const last = Number(localStorage.getItem("onboard-review-sent") || 0);
-    if (Date.now() - last < 2 * 60 * 1000) return say("Thanks! Please wait a couple of minutes before posting another review.");
+    if (Date.now() - last < 2 * 60 * 1000) return say("Thanks! Please wait a couple of minutes before sending another review.");
   } catch { /* ignore */ }
 
   const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  btn.disabled = true; btn.textContent = "Posting…"; say("");
+  btn.disabled = true; btn.textContent = "Sending…"; say("");
   try {
     const res = await fetch(`${SB_URL}/rest/v1/review_submissions`, {
       method: "POST",
@@ -109,14 +109,10 @@ form?.addEventListener("submit", async (e) => {
     });
     if (!res.ok) throw new Error(String(res.status));
     try { localStorage.setItem("onboard-review-sent", String(Date.now())); } catch { /* ignore */ }
-    guests = [{ name, location: from, rating: stars, text, created_at: new Date().toISOString() }, ...guests];
-    expanded = false; render();
     form.hidden = true;
     if (done) done.hidden = false;
-    document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    load();
   } catch {
-    say("Sorry, it didn't post. Please try again, or message us on Messenger.");
+    say("Sorry, it didn't send. Please try again, or message us on Messenger.");
     btn.disabled = false; btn.textContent = "Post my review";
   }
 });
